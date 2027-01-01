@@ -141,7 +141,7 @@
 .contactCopy a { padding: 8px 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 @media (max-width: 860px) {
-  .page { --portrait: max(205vw, 92svh); font-size: 18px; }
+  .page { --portrait: max(min(205vw, 104svh), 92svh); font-size: 18px; }
   .links a:first-child { display: none; }
   .name { left: var(--pad); right: auto; top: 76px; font-size: min(21.5vw, 14svh); }
   .heroInner::after { content: ""; position: absolute; inset: auto 0 0; height: 25%; background: linear-gradient(transparent, #5d1029 75%); }
