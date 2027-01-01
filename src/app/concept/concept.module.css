@@ -1,10 +1,11 @@
 .page {
   --ink: #16121a;
   --paper: #e8eaf0;
-  --berry: #8a1a3d;
-  --blue: #263fff;
+  --red: #c8102e;
+  --navy: #141c44;
+  --gold: #f4b73b;
   --pad: clamp(20px, 3.4vw, 56px);
-  --portrait: 140svh;
+  --portrait: 150svh;
   font-family: var(--font-archivo), sans-serif;
   font-size: 19px;
   line-height: 1.45;
@@ -24,6 +25,7 @@
   gap: 24px;
   padding: 14px var(--pad);
   font-weight: 600;
+  color: #fff;
   transition: transform 0.35s ease, background-color 0.2s;
 }
 .header[data-state="hidden"]:not(:focus-within) { transform: translateY(-100%); }
@@ -32,39 +34,46 @@
 .links { display: flex; gap: clamp(16px, 2vw, 32px); }
 
 /* Hero */
-.hero { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.hero { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--red); color: #fff; }
 .heroInner, .contactInner { height: 100%; overflow: hidden; }
+/* The face sits at 48.8% of the photo's width; keep it on --face. */
 .portrait {
+  --face: 50vw;
   position: absolute;
   width: var(--portrait);
   height: auto;
+  aspect-ratio: 1499 / 2000;
   max-width: none;
-  left: min(0px, calc(50vw - var(--portrait) * 0.42));
-  top: calc(var(--portrait) * -0.19);
+  left: calc(var(--face) - var(--portrait) * 0.488);
+  top: calc(var(--portrait) * -0.215);
 }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .name {
   position: absolute;
-  right: var(--pad);
-  top: 13svh;
-  font-size: clamp(88px, min(13.4vw, 25svh), 300px);
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 3svh;
+  text-align: center;
+  white-space: nowrap;
+  font-size: min(13vw, 34svh);
   line-height: 0.84;
   letter-spacing: -0.02em;
-  color: var(--berry);
+  pointer-events: none;
 }
-.name span { display: block; width: max-content; }
 .intro {
   position: absolute;
   z-index: 1;
-  right: var(--pad);
-  top: calc(13svh + clamp(88px, min(13.4vw, 25svh), 300px) * 1.84);
-  width: min(27ch, 34vw);
-  font-size: clamp(19px, 1.6vw, 26px);
+  left: var(--pad);
+  top: 36svh;
+  width: min(20ch, 24vw);
+  font-size: clamp(19px, 1.65vw, 28px);
   line-height: 1.3;
   font-weight: 500;
 }
 
 /* Statement */
-.statement { position: relative; z-index: 1; height: 220svh; background: var(--blue); color: #fff; }
+.statement { position: relative; z-index: 1; height: 220svh; background: var(--navy); color: #fff; }
 .statementText {
   position: sticky;
   top: 0;
@@ -100,7 +109,7 @@
 .before { max-width: 34ch; }
 .after { max-width: 30ch; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.25; font-weight: 600; }
 .more { padding: 10px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.screen { overflow: hidden; border-radius: 12px; cursor: crosshair; }
+.screen { overflow: hidden; border-radius: 12px; }
 .screen img { width: 100%; height: auto; }
 .wide .screen { max-width: calc((100svh - 150px) * 1.406); justify-self: end; }
 .phone .screen { height: calc(100svh - 150px); aspect-ratio: 585 / 1266; max-width: 100%; border-radius: 34px; justify-self: center; }
@@ -117,19 +126,20 @@
 .caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-top: 14px; }
 
 /* About */
-.about { position: relative; z-index: 2; background: var(--berry); color: #fff; }
+.about { position: relative; z-index: 2; background: var(--gold); color: var(--ink); }
 .page .about { padding: 150px var(--pad); }
 .aboutText { font-size: clamp(50px, 9vw, 168px); line-height: 0.9; letter-spacing: -0.02em; }
 .aboutCols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(32px, 5vw, 88px); margin-top: 88px; }
 .aboutCols p { max-width: 36ch; }
 
 /* Contact */
-.contact { position: relative; z-index: 2; height: 100svh; min-height: 560px; background: var(--blue); color: #fff; }
+.contact { position: relative; z-index: 2; height: 100svh; min-height: 560px; background: var(--red); color: #fff; }
+.contact .portrait { --face: 70vw; }
 .contactCopy {
   position: absolute;
   z-index: 1;
-  right: var(--pad);
-  top: 15svh;
+  left: var(--pad);
+  top: 24svh;
   width: min(44vw, 720px);
   display: flex;
   flex-direction: column;
@@ -141,13 +151,13 @@
 .contactCopy a { padding: 8px 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 @media (max-width: 860px) {
-  .page { --portrait: max(min(205vw, 104svh), 92svh); font-size: 18px; }
+  .page { --portrait: min(261vw, 122svh); font-size: 18px; }
   .links a:first-child { display: none; }
-  .name { left: var(--pad); right: auto; top: 76px; font-size: min(21.5vw, 14svh); }
-  .heroInner::after { content: ""; position: absolute; inset: auto 0 0; height: 25%; background: linear-gradient(transparent, #5d1029 75%); }
-  .portrait { top: auto; bottom: calc(var(--portrait) * -0.52); }
-  .heroInner .portrait { bottom: calc(var(--portrait) * -0.4); }
-  .intro { left: var(--pad); right: var(--pad); top: auto; bottom: 28px; width: auto; max-width: 32ch; color: #fff; }
+  .portrait { top: calc(var(--portrait) * -0.19); }
+  .name { left: var(--pad); right: auto; bottom: 132px; text-align: left; font-size: min(21.5vw, 15svh); }
+  .name span { display: block; }
+  .intro { right: var(--pad); top: auto; bottom: 28px; width: auto; max-width: 32ch; }
+  .heroInner::after { content: ""; position: absolute; inset: auto 0 0; height: 44%; background: linear-gradient(transparent, #1b1516cc 60%); }
   .statement { height: 180svh; }
   .chapter { position: relative; height: auto; }
   .wide, .phone { grid-template-columns: minmax(0, 1fr); padding: 88px var(--pad); }
@@ -156,5 +166,6 @@
   .card:first-child .field, .card:last-child .field { aspect-ratio: 16 / 10; }
   .aboutCols { grid-template-columns: 1fr; margin-top: 56px; }
   .contactCopy { left: var(--pad); right: var(--pad); top: 84px; width: auto; }
-  .contactTitle { font-size: 23vw; }
+  .contactTitle { font-size: min(21vw, 13svh); }
+  .contact .portrait { --face: 50vw; top: auto; bottom: calc(var(--portrait) * -0.64); }
 }

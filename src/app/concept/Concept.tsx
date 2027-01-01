@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import StructureReveal from "@/components/StructureReveal";
+import HoverReveal from "@/components/HoverReveal";
 import s from "./concept.module.css";
 
-const BLUE = "#263FFF";
+const RED = "#C8102E";
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
 
@@ -125,24 +125,29 @@ export default function Concept() {
 
       <main>
         <section id="top" className={s.hero}>
-          <StructureReveal className={s.heroInner} fill={BLUE} grid rest={{ x: 0.37, y: 0.44 }} restNarrow={{ x: 0.5, y: 0.58 }} size={0.24}>
-            <h1 className={s.name}>
-              <span data-outline>Nivrutti</span> <span data-outline>Dandekar</span>
-            </h1>
+          <HoverReveal
+            className={s.heroInner}
+            rest={{ x: 0.5, y: 0.36 }}
+            restNarrow={{ x: 0.5, y: 0.34 }}
+            size={0.27}
+          >
             <Image
-              src={`${IMG}/me.webp`}
-              alt="Nivrutti smiling, head resting on one hand, in a berry red kurta"
-              width={1200}
-              height={1600}
+              src={`${IMG}/portrait.webp`}
+              alt="Nivrutti smiling at the camera in a charcoal double-breasted suit"
+              width={1499}
+              height={2000}
               preload
-              sizes="(max-width: 860px) 215vw, 140vh"
+              sizes="(max-width: 860px) 260vw, 150vh"
               className={s.portrait}
-              data-under={`${IMG}/me-lines.webp`}
+              data-under={`${IMG}/helmet.webp`}
             />
             <p className={s.intro}>
               I’m a product designer. I design what people see, and the structure that makes it work.
             </p>
-          </StructureReveal>
+            <h1 className={s.name}>
+              <span>Nivrutti</span> <span>Dandekar</span>
+            </h1>
+          </HoverReveal>
         </section>
 
         <section className={s.statement}>
@@ -167,16 +172,15 @@ export default function Concept() {
                     Read the case study
                   </Link>
                 </div>
-                <StructureReveal className={s.screen} fill={BLUE} size={0.27} rest={{ x: 0.5, y: 0.42 }}>
+                <div className={s.screen}>
                   <Image
                     src={`${IMG}/${c.image}.webp`}
                     alt={`${c.name} main screen`}
                     width={c.size[0]}
                     height={c.size[1]}
                     sizes="(max-width: 860px) 100vw, 60vw"
-                    data-under={`${IMG}/${c.image}-structure.webp`}
                   />
-                </StructureReveal>
+                </div>
               </div>
             </section>
           ))}
@@ -228,24 +232,25 @@ export default function Concept() {
           </div>
         </section>
 
-        {/* The hero in reverse: structure first, and the pointer brings him back. */}
+        {/* The hero in reverse: helmet on, and the pointer takes it off. */}
         <section id="contact" className={s.contact}>
-          <StructureReveal className={s.contactInner} fill="#8A1A3D" rest={{ x: 0.37, y: 0.44 }} restNarrow={{ x: 0.5, y: 0.72 }} size={0.24}>
-            <Image
-              src={`${IMG}/me-lines.webp`}
-              alt=""
-              width={1200}
-              height={1600}
-              sizes="(max-width: 860px) 215vw, 140vh"
-              className={s.portrait}
-              data-under={`${IMG}/me.webp`}
-            />
+          <HoverReveal
+            className={s.contactInner}
+            fill={RED}
+            rest={{ x: 0.7, y: 0.36 }}
+            restNarrow={{ x: 0.5, y: 0.66 }}
+            size={0.27}
+          >
+            <div className={s.portrait} data-under={`${IMG}/portrait.webp`}>
+              <Image src={`${IMG}/portrait.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+              <Image src={`${IMG}/helmet.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+            </div>
             <div className={s.contactCopy}>
               <h2 className={s.contactTitle}>Let’s build yours.</h2>
               <a href="mailto:nivrutti.dandekar@gmail.com">nivrutti.dandekar@gmail.com</a>
               <a href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/">LinkedIn</a>
             </div>
-          </StructureReveal>
+          </HoverReveal>
         </section>
       </main>
     </div>

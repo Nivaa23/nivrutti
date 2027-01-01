@@ -5,10 +5,8 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 interface Props {
   children: ReactNode;
   className?: string;
-  /** Colour behind the hidden layer. */
-  fill: string;
-  /** Draw a faint grid on the hidden layer. */
-  grid?: boolean;
+  /** Colour behind the hidden layer. Leave out to keep the page showing around it. */
+  fill?: string;
   /** Where the spot rests before anyone moves, as fractions of the box. */
   rest?: { x: number; y: number };
   /** The same, for screens up to 860px wide. */
@@ -24,15 +22,14 @@ const TRAIL = 22;
  * Uncovers a second layer wherever the pointer goes.
  *
  * Mark an element inside with `data-under="/image.webp"` to draw that image in
- * its place on the hidden layer, or `data-outline` to draw its text as outlines.
+ * its place on the hidden layer.
  * Until someone moves the pointer, the spot drifts on its own, so touch
  * visitors see it too. With reduced motion it stays still.
  */
-export default function StructureReveal({
+export default function HoverReveal({
   children,
   className,
   fill,
-  grid = false,
   rest = { x: 0.5, y: 0.5 },
   restNarrow = rest,
   size = 0.2,
@@ -50,6 +47,7 @@ export default function StructureReveal({
     if (!box || !canvas || !ctx) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = window.matchMedia("(max-width: 860px)");
     const layer = document.createElement("canvas");
     const images = new Map<string, HTMLImageElement>();
     let width = 0;
@@ -68,21 +66,9 @@ export default function StructureReveal({
       layer.width = canvas.width;
       layer.height = canvas.height;
       c.scale(scale, scale);
-      c.fillStyle = fill;
-      c.fillRect(0, 0, width, height);
-      if (grid) {
-        c.strokeStyle = "rgba(255,255,255,0.16)";
-        c.lineWidth = 1;
-        c.beginPath();
-        for (let x = 0.5; x < width; x += 48) {
-          c.moveTo(x, 0);
-          c.lineTo(x, height);
-        }
-        for (let y = 0.5; y < height; y += 48) {
-          c.moveTo(0, y);
-          c.lineTo(width, y);
-        }
-        c.stroke();
+      if (fill) {
+        c.fillStyle = fill;
+        c.fillRect(0, 0, width, height);
       }
       const origin = box.getBoundingClientRect();
       const zoom = origin.width / width || 1;
@@ -95,21 +81,6 @@ export default function StructureReveal({
           h: r.height / zoom,
         };
       };
-      box.querySelectorAll<HTMLElement>("[data-outline]").forEach((el) => {
-        const css = getComputedStyle(el);
-        const at = place(el);
-        c.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
-        c.fontStretch = "condensed";
-        c.letterSpacing = css.letterSpacing === "normal" ? "0px" : css.letterSpacing;
-        c.textBaseline = "alphabetic";
-        const text = el.textContent ?? "";
-        const m = c.measureText(text);
-        const baseline =
-          at.y + (at.h + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
-        c.strokeStyle = "#fff";
-        c.lineWidth = 2;
-        c.strokeText(text, at.x, baseline);
-      });
       box.querySelectorAll<HTMLElement>("[data-under]").forEach((el) => {
         const img = images.get(el.dataset.under ?? "");
         if (!img?.complete || !img.naturalWidth) return;
@@ -119,7 +90,8 @@ export default function StructureReveal({
     };
 
     const draw = (time: number) => {
-      const radius = Math.min(width, height) * size;
+      // Phones are narrow, so the spot takes up more of the width there.
+      const radius = Math.min(width, height) * size * (narrow.matches ? 1.35 : 1);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.save();
@@ -143,7 +115,6 @@ export default function StructureReveal({
       ctx.restore();
     };
 
-    const narrow = window.matchMedia("(max-width: 860px)");
     const restAt = (time: number) => ({
       x: width * (narrow.matches ? narrowX : restX) + (still.matches ? 0 : Math.sin(time / 1500) * width * 0.1),
       y: height * (narrow.matches ? narrowY : restY) + (still.matches ? 0 : Math.sin(time / 1050) * height * 0.08),
@@ -214,7 +185,6 @@ export default function StructureReveal({
       run();
     });
     seen.observe(box);
-    document.fonts.ready.then(() => width && paintLayer());
     box.addEventListener("pointermove", move);
     still.addEventListener("change", run);
 
@@ -225,7 +195,7 @@ export default function StructureReveal({
       box.removeEventListener("pointermove", move);
       still.removeEventListener("change", run);
     };
-  }, [fill, grid, restX, restY, narrowX, narrowY, size]);
+  }, [fill, restX, restY, narrowX, narrowY, size]);
 
   return (
     <div ref={boxRef} className={className} style={{ position: "relative", ...style }}>
