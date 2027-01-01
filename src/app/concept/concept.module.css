@@ -42,7 +42,7 @@
 
 /* Hero */
 .hero { position: relative; height: 230svh; background: var(--navy); }
-.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 340px; overflow: hidden; }
 .frame { position: absolute; inset: 0; background: var(--paper); }
 .view { position: absolute; inset: 0; overflow: hidden; transform-origin: var(--face-x) var(--face-y); }
 .portrait {
