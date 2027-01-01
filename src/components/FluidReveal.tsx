@@ -68,7 +68,8 @@ ${NOISE}
 vec4 layer(sampler2D image, vec2 p) {
   vec2 at = (p - box.xy) / box.zw;
   vec2 inside = step(vec2(0.), at) * step(at, vec2(1.));
-  return texture(image, at) * inside.x * inside.y;
+  // The bias keeps the full-size image in use when it is drawn slightly smaller.
+  return texture(image, at, -.7) * inside.x * inside.y;
 }
 void main() {
   // Pixels from the top left, like the page.
