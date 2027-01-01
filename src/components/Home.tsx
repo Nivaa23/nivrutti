@@ -13,7 +13,7 @@ const WORK = "/assets/images/projects";
 const HEAD = {
   portrait: `${IMG}/portrait-sharp.webp`,
   helmet: `${IMG}/helmet-fitted.webp`,
-  glass: `${IMG}/helmet-outline.webp`,
+  mesh: `${IMG}/helmet-mesh.webp`,
 };
 
 const statement =

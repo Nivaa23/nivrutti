@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { pageMetadata, site } from "@/lib/site";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 const homeMetadata = pageMetadata({ description: site.description, path: "/" });
 
@@ -25,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={geist.variable}>
       <body>
         <SmoothScroll>
           {children}

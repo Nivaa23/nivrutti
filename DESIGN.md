@@ -4,8 +4,9 @@ Light, open and quiet, so one thing can be loud: Nivrutti's face at full size,
 and a helmet that runs over it like liquid wherever the pointer goes.
 
 The hero follows landonorris.com closely, at Nivrutti's request: the large colour
-portrait, the glass helmet, the liquid reveal, the drifting ground and the scroll
-that closes the hero down to a small picture. Storytelling follows
+portrait, the scanned helmet mesh, the liquid reveal and the scroll
+that closes the hero down to a small picture. The background is our own: streaks
+of wind-tunnel air. Do not use contour lines or drifting blobs, which are theirs. Storytelling follows
 sergioaoun.com, and the work grid follows gavalian.com.
 
 Tokens live in `src/components/Home.module.css`. Use the names, not values.
@@ -24,8 +25,8 @@ is no dark mode.
 
 ## Typography
 
-Archivo only. Headings: 116% width, weight 800, tight tracking, line height 0.94
-to 1.02. Body: normal width, 19px (18px on small screens). Hero text stays small;
+Geist only, on every page. Headings: weight 600, tight tracking, line height 0.94
+to 1.02. Body: 19px (18px on small screens). Hero text stays small;
 the face is the headline. Sentence case everywhere.
 
 ## Spacing and shape
@@ -46,7 +47,11 @@ shadows, except under the helmet.
 - Portrait: real photo of the head on a black T-shirt, in colour, no AI retouching of the face, never covered by text on desktop.
 - Helmet: the supplied photo, unaltered. About 1.35 times as wide as the head,
   hair included.
-- `FluidReveal` draws both. The hero opens with the helmet on and it runs off.
+- Mesh: a wireframe of that helmet. A curved slice scans it from crown to chin
+  every 2.1 seconds, red at the edge, and the lines fade out. Never leave it on.
+- Air: short pale streaks, straight in the open, parting around the head and the
+  pointer.
+- `FluidReveal` draws it all. The hero opens with the helmet on and it runs off.
   The contact section does the reverse.
 - With reduced motion the helmet stays partly on and nothing moves. Without WebGL
   the plain portrait shows.

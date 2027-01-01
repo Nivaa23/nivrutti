@@ -8,7 +8,7 @@
   --portrait: min(181svh, 150vw);
   --face-x: 50vw;
   --face-y: 43svh;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-geist), sans-serif;
   font-size: 19px;
   line-height: 1.45;
   color: var(--ink);
@@ -16,7 +16,7 @@
 }
 .page section { padding: 0; }
 .page a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-.page h1, .page h2 { font-stretch: 116%; font-weight: 800; text-wrap: balance; letter-spacing: -0.035em; }
+.page h1, .page h2 { font-weight: 600; text-wrap: balance; letter-spacing: -0.045em; }
 
 .header {
   position: fixed;
@@ -34,7 +34,7 @@
 .header[data-state="hidden"]:not(:focus-within) { transform: translateY(-100%); }
 .header:not([data-state="top"]) { background: var(--ink); color: #fff; }
 .header a { padding: 10px 0; }
-.page .logo { padding: 0; font-stretch: 116%; font-weight: 800; font-size: 22px; line-height: 0.95; letter-spacing: -0.035em; }
+.page .logo { padding: 0; font-weight: 600; font-size: 22px; line-height: 0.95; letter-spacing: -0.045em; }
 .page .button { padding: 10px 20px; border-radius: 6px; background: var(--red); color: #fff; transition: background-color 0.2s; }
 .page .button:hover { background: #b50522; }
 .page .button:focus-visible { outline-color: var(--red); }
@@ -79,8 +79,8 @@
 .rows p {
   width: max-content;
   white-space: pre;
-  font-stretch: 116%;
-  font-weight: 800;
+ 
+  font-weight: 600;
   font-size: min(15vw, 23svh);
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -98,11 +98,11 @@
   align-content: center;
   gap: 0 0.24em;
   padding: 90px var(--pad);
-  font-stretch: 116%;
-  font-weight: 800;
+ 
+  font-weight: 600;
   font-size: clamp(32px, min(5.6vw, 11svh), 108px);
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
 
 /* Chapters */
@@ -123,7 +123,7 @@
 .title { font-size: clamp(40px, 5vw, 92px); line-height: 0.96; margin-bottom: 8px; }
 .before { max-width: 34ch; }
 .after { max-width: 30ch; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.25; font-weight: 600; }
-.more { padding: 10px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.more { padding: 10px 0; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .screen { overflow: hidden; border-radius: 12px; }
 .screen img { width: 100%; height: auto; }
 .wide .screen { max-width: calc((100svh - 150px) * 1.406); justify-self: end; }

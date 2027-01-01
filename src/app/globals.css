@@ -1,7 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-@import url('https://db.onlinewebfonts.com/c/8b75d9dcff6a48c35a46656192adf019?family=FSP+DEMO+-+PODIUM+Sharp+4.11');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap');
-
 :root {
   /* Colors */
   --primary-color: #4746E5;
@@ -15,7 +11,7 @@
   --glass-border: rgba(0, 0, 0, 0.08);
 
   /* Typography - Multipliers for responsiveness */
-  --font-family: 'Plus Jakarta Sans', sans-serif;
+  --font-family: var(--font-geist), sans-serif;
 
   /* Layout */
   --grid-columns: 12;
@@ -29,12 +25,16 @@
   --transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 .font-podium {
-  font-family: 'FSP DEMO - PODIUM Sharp 4.11', sans-serif;
+  font-family: var(--font-family);
 }
 
 .font-inter {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
 }
 
 /* Custom animations matching the user request */
@@ -1451,7 +1451,7 @@ nav {
 
 /* Redesigned Hero Core Layouts */
 .vanguard-tagline {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   color: rgba(17, 17, 17, 0.7);
   font-size: 13px;
   letter-spacing: 0.3em;
@@ -1463,7 +1463,7 @@ nav {
 }
 
 .vanguard-description {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   color: rgba(17, 17, 17, 0.7);
   font-size: 15px;
   line-height: 1.6;
@@ -1489,7 +1489,7 @@ nav {
 }
 
 .vanguard-award-text {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1513,7 +1513,7 @@ nav {
 }
 
 .vanguard-stat-value {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   color: #111111;
   font-size: 40px;
   font-weight: 700;
@@ -1700,11 +1700,11 @@ nav {
 
 /* Mid Section Container, Video, and Floating Nav Styles */
 .font-sans {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
 }
 
 .font-display {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-family);
 }
 
 .mid-container {
@@ -1760,7 +1760,7 @@ nav {
 }
 
 .mid-headline {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-family);
   font-size: 56px;
   font-weight: 500;
   line-height: 1.1;
@@ -1777,7 +1777,7 @@ nav {
 }
 
 .mid-subheadline {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   font-size: 15px;
   color: #64748b;
   max-width: 500px;
@@ -1941,7 +1941,7 @@ nav {
 .marquee-card-text {
   position: relative;
   z-index: 2;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   font-size: 13px;
   font-weight: 600;
   color: #0a1b33;
@@ -2167,7 +2167,7 @@ nav {
   }
 }
 .hero-big-text h2 {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   font-weight: 500;
   color: #F4F1E8;
   line-height: 80%;
@@ -2244,7 +2244,7 @@ nav {
 }
 
 .hero-headline {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   font-size: 22px;
   font-weight: 500;
   line-height: 120%;
@@ -2563,7 +2563,7 @@ nav {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 8px;
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
 }
 
 @media (max-width: 768px) {

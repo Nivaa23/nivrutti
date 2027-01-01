@@ -8,7 +8,8 @@ interface Props {
   className?: string;
   portrait: string;
   helmet: string;
-  glass: string;
+  /** The helmet as lines (red) and how far down the helmet each point is (green). */
+  mesh: string;
   /** Start with the helmet on, and let the pointer take it off. */
   reverse?: boolean;
 }
@@ -60,7 +61,7 @@ const SCENE = `#version 300 es
 precision highp float;
 in vec2 uv;
 out vec4 color;
-uniform sampler2D wetness, portrait, helmet, glass;
+uniform sampler2D wetness, portrait, helmet, mesh;
 uniform vec2 size, pointer, shift;
 uniform vec4 box;
 uniform float time, reverse;
@@ -71,6 +72,24 @@ vec4 layer(sampler2D image, vec2 p) {
   // The bias keeps the full-size image in use when it is drawn slightly smaller.
   return texture(image, at, -.7) * inside.x * inside.y;
 }
+// Wind tunnel: streaks of air that part around the helmet, seen or not.
+float wind(vec2 p, float lanes, float weight, float seed) {
+  vec2 u = (p - box.xy - box.zw * vec2(.487, .29)) / (box.zw * vec2(.2, .2));
+  float r = max(dot(u, u), 1.);
+  // Straight in the open, bent only close to the helmet.
+  float turn = pow(r, -1.7);
+  float across = u.y * (1. - turn) * lanes;
+  float lane = floor(across);
+  vec2 luck = hash(vec2(lane, seed)) * .5 + .5;
+  float run = u.x * (1. + turn) / mix(.75, 1.9, luck.x) - time * mix(.3, .75, luck.y) + luck.x * 31.;
+  float here = fract(run);
+  float there = hash(vec2(lane + seed, floor(run))).x * .5 + .5;
+  // A rounded nose and a long tail, thinning out behind it.
+  float body = smoothstep(.1, .86, here) * smoothstep(.9, .885, here) * step(.5, there);
+  float off = abs(fract(across) - .5) / max(fwidth(across), 1e-4);
+  float wide = weight * mix(.2, 2.2, there) * body * size.y / 950.;
+  return (1. - smoothstep(wide - .5, wide + .7, off)) * body * smoothstep(1., 1.25, r) * mix(.35, 1., luck.y);
+}
 void main() {
   // Pixels from the top left, like the page.
   vec2 p = vec2(uv.x, 1. - uv.y) * size;
@@ -78,19 +97,12 @@ void main() {
   vec2 away = q - pointer / size.y;
   vec2 bent = q + away * exp(-dot(away, away) * 9.) * .22;
 
-  vec3 ground = vec3(.949, .957, .969);
-  float pool = noise(bent * 1.35 + vec2(time * .025, 4.)) + .35 * noise(bent * 2.9 - time * .02);
-  float soft = fwidth(pool);
-  ground = mix(ground, vec3(.918, .930, .948), smoothstep(.10 - soft, .10 + soft, pool));
-  ground = mix(ground, vec3(.882, .898, .924), smoothstep(.27 - soft, .27 + soft, pool));
   vec2 s = p - shift;
-  // Keep the lines from crossing the glass helmet.
-  float clear = smoothstep(.94, 1.08, length((s - box.xy - box.zw * vec2(.487, .29)) / (box.zw * vec2(.188, .188))));
-  float level = noise(bent * 1.05 + vec2(20., time * .018)) * 5.5;
-  float line = abs(fract(level) - .5) / fwidth(level);
-  ground = mix(ground, vec3(.72, .75, .81), .75 * clear * (1. - smoothstep(.35, 1.25, line)));
+  vec3 ground = vec3(.949, .957, .969);
+  float air = wind(bent * size.y, 11., .8, 0.) * .55 + wind(bent * size.y, 4.2, 2.3, 40.) * .5;
+  ground = mix(ground, vec3(.64, .70, .80), min(air, 1.));
 
-  vec4 me = layer(portrait, s), on = layer(helmet, s), ghost = layer(glass, s);
+  vec4 me = layer(portrait, s), on = layer(helmet, s), wire = layer(mesh, s);
 
   float wet = texture(wetness, uv).r;
   float ripple = noise(q * 5.5 + vec2(time * .12, -time * .09)) + .5 * noise(q * 11. + time * .1);
@@ -99,10 +111,14 @@ void main() {
   float shown = smoothstep(.40 - w, .40 + w, edge);
   shown = mix(shown, 1. - shown, reverse);
 
-  ghost *= .62 * (1. - me.a) + .05;
-  ghost *= 1. - shown;
-  vec3 c = ground * (1. - ghost.a) + ghost.rgb;
-  c = c * (1. - me.a) + me.rgb;
+  // A slice travels down the mesh, crown to chin, and the lines fade behind it.
+  float behind = mix(-.04, 1.75, fract(time / 2.1)) - wire.g;
+  float trail = smoothstep(0., .012, behind) * exp(-max(behind, 0.) * 4.2);
+  float front = smoothstep(0., .008, behind) * exp(-max(behind, 0.) * 38.);
+  float drawn = wire.r * (1. - shown);
+  vec3 c = ground * (1. - me.a) + me.rgb;
+  c = mix(c, vec3(.16, .20, .32), drawn * trail * mix(.85, .42, me.a));
+  c = mix(c, vec3(.867, .039, .173), drawn * front * .9);
   // The helmet's shadow fades with the liquid instead of being cut by its edge.
   float hue = max(on.r, max(on.g, on.b)) / max(on.a, .001);
   float shade = (1. - smoothstep(.55, .9, on.a)) * (1. - smoothstep(.1, .16, hue));
@@ -139,11 +155,11 @@ function program(gl: WebGL2RenderingContext, fragment: string) {
 }
 
 /**
- * The portrait on a slowly moving ground, with a helmet that appears as liquid
- * wherever the pointer goes. It plays by itself until someone moves, so touch
+ * The portrait in a stream of air, with a scan of the helmet around it. The
+ * helmet itself appears as liquid wherever the pointer goes. It plays by itself until someone moves, so touch
  * visitors see it too. With reduced motion, or without WebGL, it stays still.
  */
-export default function FluidReveal({ children, className, portrait, helmet, glass, reverse = false }: Props) {
+export default function FluidReveal({ children, className, portrait, helmet, mesh, reverse = false }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -305,7 +321,7 @@ export default function FluidReveal({ children, className, portrait, helmet, gla
       [
         ["portrait", portrait],
         ["helmet", helmet],
-        ["glass", glass],
+        ["mesh", mesh],
       ] as const
     ).map(([name, src]) => ({ name, src, texture: texture() }));
     Promise.all(
@@ -357,7 +373,7 @@ export default function FluidReveal({ children, className, portrait, helmet, gla
       box.removeEventListener("pointermove", move);
       still.removeEventListener("change", run);
     };
-  }, [portrait, helmet, glass, reverse]);
+  }, [portrait, helmet, mesh, reverse]);
 
   return (
     <div ref={boxRef} className={className}>
