@@ -1,0 +1,374 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+interface Props {
+  /** Must contain the portrait, marked `data-portrait`. The scene is drawn over it. */
+  children: ReactNode;
+  className?: string;
+  portrait: string;
+  helmet: string;
+  glass: string;
+  /** Start with the helmet on, and let the pointer take it off. */
+  reverse?: boolean;
+}
+
+// Where the helmet sits in the portrait image, as fractions of its size.
+const HELMET = { x: 0.487, y: 0.3, w: 0.2, h: 0.195 };
+
+const VERTEX = `#version 300 es
+in vec2 at;
+out vec2 uv;
+void main() { uv = at * .5 + .5; gl_Position = vec4(at, 0., 1.); }`;
+
+const NOISE = `
+vec2 hash(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return -1. + 2. * fract(sin(p) * 43758.5453);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6. - 15.) + 10.);
+  return mix(
+    mix(dot(hash(i), f), dot(hash(i + vec2(1, 0)), f - vec2(1, 0)), u.x),
+    mix(dot(hash(i + vec2(0, 1)), f - vec2(0, 1)), dot(hash(i + 1.), f - 1.), u.x), u.y);
+}`;
+
+// The wet area: it follows the pointer, drifts like liquid and slowly dries.
+const WET = `#version 300 es
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D before;
+uniform vec2 size, from, to, head, headSize;
+uniform float radius, time, dry, flood;
+${NOISE}
+void main() {
+  vec2 p = uv * size;
+  vec2 q = p / radius;
+  vec2 drift = vec2(noise(q * .8 + time * .25), noise(q * .8 - time * .25 + 9.)) * radius * .022;
+  float wet = texture(before, (p - drift) / size).r - dry;
+  vec2 way = to - from;
+  float along = clamp(dot(p - from, way) / max(dot(way, way), 1e-4), 0., 1.);
+  float d = distance(p, from + way * along) / radius;
+  d += noise(q * 1.3 + time * .4) * .45;
+  wet = max(wet, smoothstep(1.05, .35, d));
+  wet = max(wet, flood * smoothstep(1.5, .9, length((p - head) / headSize)));
+  color = vec4(clamp(wet, 0., 1.), 0., 0., 1.);
+}`;
+
+const SCENE = `#version 300 es
+precision highp float;
+in vec2 uv;
+out vec4 color;
+uniform sampler2D wetness, portrait, helmet, glass;
+uniform vec2 size, pointer, shift;
+uniform vec4 box;
+uniform float time, reverse;
+${NOISE}
+vec4 layer(sampler2D image, vec2 p) {
+  vec2 at = (p - box.xy) / box.zw;
+  vec2 inside = step(vec2(0.), at) * step(at, vec2(1.));
+  return texture(image, at) * inside.x * inside.y;
+}
+void main() {
+  // Pixels from the top left, like the page.
+  vec2 p = vec2(uv.x, 1. - uv.y) * size;
+  vec2 q = p / size.y;
+  vec2 away = q - pointer / size.y;
+  vec2 bent = q + away * exp(-dot(away, away) * 9.) * .22;
+
+  vec3 ground = vec3(.949, .957, .969);
+  float pool = noise(bent * 1.35 + vec2(time * .025, 4.)) + .35 * noise(bent * 2.9 - time * .02);
+  float soft = fwidth(pool);
+  ground = mix(ground, vec3(.918, .930, .948), smoothstep(.10 - soft, .10 + soft, pool));
+  ground = mix(ground, vec3(.882, .898, .924), smoothstep(.27 - soft, .27 + soft, pool));
+  vec2 s = p - shift;
+  // Keep the lines from crossing the glass helmet.
+  float clear = smoothstep(.94, 1.08, length((s - box.xy - box.zw * vec2(.487, .3)) / (box.zw * vec2(.215, .215))));
+  float level = noise(bent * 1.05 + vec2(20., time * .018)) * 5.5;
+  float line = abs(fract(level) - .5) / fwidth(level);
+  ground = mix(ground, vec3(.72, .75, .81), .75 * clear * (1. - smoothstep(.35, 1.25, line)));
+
+  vec4 me = layer(portrait, s), on = layer(helmet, s), ghost = layer(glass, s);
+
+  float wet = texture(wetness, uv).r;
+  float ripple = noise(q * 5.5 + vec2(time * .12, -time * .09)) + .5 * noise(q * 11. + time * .1);
+  float edge = wet + ripple * .62 * smoothstep(.02, .5, wet) * (1.15 - wet);
+  float w = max(fwidth(edge), .004);
+  float shown = smoothstep(.40 - w, .40 + w, edge);
+  shown = mix(shown, 1. - shown, reverse);
+
+  ghost *= .62 * (1. - me.a) + .05;
+  ghost *= 1. - shown;
+  vec3 c = ground * (1. - ghost.a) + ghost.rgb;
+  c = c * (1. - me.a) + me.rgb;
+  on *= shown;
+  c = c * (1. - on.a) + on.rgb;
+  color = vec4(c, 1.);
+}`;
+
+function program(gl: WebGL2RenderingContext, fragment: string) {
+  const made = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(made, shader);
+  }
+  gl.bindAttribLocation(made, 0, "at");
+  gl.linkProgram(made);
+  if (!gl.getProgramParameter(made, gl.LINK_STATUS)) return null;
+  const found = new Map<string, WebGLUniformLocation | null>();
+  return {
+    use: () => gl.useProgram(made),
+    at: (name: string) => {
+      if (!found.has(name)) found.set(name, gl.getUniformLocation(made, name));
+      return found.get(name) ?? null;
+    },
+  };
+}
+
+/**
+ * The portrait on a slowly moving ground, with a helmet that appears as liquid
+ * wherever the pointer goes. It plays by itself until someone moves, so touch
+ * visitors see it too. With reduced motion, or without WebGL, it stays still.
+ */
+export default function FluidReveal({ children, className, portrait, helmet, glass, reverse = false }: Props) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const canvas = canvasRef.current;
+    const gl = canvas?.getContext("webgl2", { alpha: false, antialias: false });
+    if (!box || !canvas || !gl) return;
+    const wetting = program(gl, WET);
+    const scene = program(gl, SCENE);
+    if (!wetting || !scene) return;
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let gone = false;
+    let ready = false;
+    let visible = false;
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    let started = 0;
+    let last = 0;
+    let lastMove = -Infinity;
+    const rect = { x: 0, y: 0, w: 0, h: 0 };
+    const target = { x: 0, y: 0 };
+    const spot = { x: 0, y: 0 };
+    const shift = { x: 0, y: 0 };
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    const texture = () => {
+      const made = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, made);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      return made;
+    };
+    const pair = [0, 1].map(() => ({ image: texture(), buffer: gl.createFramebuffer() }));
+    const wetSize = { w: 1, h: 1 };
+
+    const middle = () => ({ x: rect.x + rect.w * HELMET.x, y: rect.y + rect.h * HELMET.y });
+
+    const resize = () => {
+      width = box.offsetWidth;
+      height = box.offsetHeight;
+      const image = box.querySelector<HTMLElement>("[data-portrait]");
+      if (!width || !height || !image) return;
+      Object.assign(rect, {
+        x: image.offsetLeft,
+        y: image.offsetTop,
+        w: image.offsetWidth,
+        h: image.offsetHeight,
+      });
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      wetSize.h = 260;
+      wetSize.w = Math.round((260 * width) / height);
+      for (const { image: wet, buffer } of pair) {
+        gl.bindTexture(gl.TEXTURE_2D, wet);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, wetSize.w, wetSize.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, wet, 0);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+      const m = middle();
+      Object.assign(target, { x: m.x + rect.w * 0.08, y: m.y });
+      Object.assign(spot, target);
+      run();
+    };
+
+    const draw = (now: number) => {
+      if (!started) started = now;
+      const time = (now - started) / 1000;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const m = middle();
+      const reach = { x: rect.w * HELMET.w, y: rect.h * HELMET.h };
+
+      const idle = now - lastMove > 2400;
+      if (idle && !still.matches) {
+        target.x = m.x + Math.sin(time * 1.15 + 0.6) * reach.x * 0.85;
+        target.y = m.y + Math.sin(time * 0.83) * reach.y * 0.75;
+      }
+      const from = { ...spot };
+      const ease = 1 - Math.exp(-dt * (idle ? 3 : 13));
+      spot.x += (target.x - spot.x) * ease;
+      spot.y += (target.y - spot.y) * ease;
+      const lean = 1 - Math.exp(-dt * 4);
+      const pull = idle || still.matches ? 0 : 0.014;
+      shift.x += ((target.x - width / 2) * pull - shift.x) * lean;
+      shift.y += ((target.y - height / 2) * pull - shift.y) * lean;
+
+      const [next, before] = pair;
+      pair.reverse();
+      wetting.use();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, next.buffer);
+      gl.viewport(0, 0, wetSize.w, wetSize.h);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, before.image);
+      gl.uniform1i(wetting.at("before"), 0);
+      gl.uniform2f(wetting.at("size"), width, height);
+      gl.uniform2f(wetting.at("from"), from.x, height - from.y);
+      gl.uniform2f(wetting.at("to"), spot.x, height - spot.y);
+      gl.uniform2f(wetting.at("head"), m.x, height - m.y);
+      gl.uniform2f(wetting.at("headSize"), reach.x, reach.y);
+      gl.uniform1f(wetting.at("radius"), rect.h * 0.135);
+      gl.uniform1f(wetting.at("time"), time);
+      gl.uniform1f(wetting.at("dry"), still.matches ? 0 : dt * 0.62);
+      // The page opens with the helmet fully on, then it runs off.
+      gl.uniform1f(wetting.at("flood"), !reverse && !still.matches && time < 0.9 ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      scene.use();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.bindTexture(gl.TEXTURE_2D, next.image);
+      gl.uniform1i(scene.at("wetness"), 0);
+      images.forEach((image, i) => {
+        gl.activeTexture(gl.TEXTURE1 + i);
+        gl.bindTexture(gl.TEXTURE_2D, image.texture);
+        gl.uniform1i(scene.at(image.name), i + 1);
+      });
+      gl.uniform2f(scene.at("size"), width, height);
+      gl.uniform2f(scene.at("pointer"), spot.x, spot.y);
+      gl.uniform2f(scene.at("shift"), shift.x, shift.y);
+      gl.uniform4f(scene.at("box"), rect.x, rect.y, rect.w, rect.h);
+      gl.uniform1f(scene.at("time"), time + 12);
+      gl.uniform1f(scene.at("reverse"), reverse ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const tick = (now: number) => {
+      draw(now);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (!ready || !visible || !width) return;
+      last = performance.now();
+      if (still.matches) draw(last);
+      else frame = requestAnimationFrame(tick);
+    };
+
+    const move = (e: PointerEvent) => {
+      const r = box.getBoundingClientRect();
+      const zoom = r.width / width || 1;
+      target.x = (e.clientX - r.left) / zoom;
+      target.y = (e.clientY - r.top) / zoom;
+      lastMove = performance.now();
+    };
+
+    const images = (
+      [
+        ["portrait", portrait],
+        ["helmet", helmet],
+        ["glass", glass],
+      ] as const
+    ).map(([name, src]) => ({ name, src, texture: texture() }));
+    Promise.all(
+      images.map(async (image) => {
+        const file = new Image();
+        file.src = image.src;
+        await file.decode();
+        if (gone) return;
+        gl.bindTexture(gl.TEXTURE_2D, image.texture);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, file);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      }),
+    ).then(
+      () => {
+        if (gone) return;
+        ready = true;
+        canvas.style.opacity = "1";
+        run();
+      },
+      () => {}, // The plain portrait underneath stays visible.
+    );
+
+    const sizes = new ResizeObserver(resize);
+    sizes.observe(box);
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      run();
+    });
+    seen.observe(box);
+    const lost = (e: Event) => {
+      e.preventDefault();
+      gone = true;
+      cancelAnimationFrame(frame);
+      canvas.style.opacity = "0";
+    };
+    canvas.addEventListener("webglcontextlost", lost);
+    box.addEventListener("pointermove", move);
+    still.addEventListener("change", run);
+
+    return () => {
+      gone = true;
+      cancelAnimationFrame(frame);
+      sizes.disconnect();
+      seen.disconnect();
+      canvas.removeEventListener("webglcontextlost", lost);
+      box.removeEventListener("pointermove", move);
+      still.removeEventListener("change", run);
+    };
+  }, [portrait, helmet, glass, reverse]);
+
+  return (
+    <div ref={boxRef} className={className}>
+      {children}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          opacity: 0,
+          transition: "opacity 0.3s",
+          pointerEvents: "none",
+        }}
+      />
+    </div>
+  );
+}

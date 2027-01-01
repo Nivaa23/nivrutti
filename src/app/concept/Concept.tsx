@@ -5,12 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverReveal from "@/components/HoverReveal";
+import FluidReveal from "@/components/FluidReveal";
 import s from "./concept.module.css";
 
-const RED = "#C8102E";
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
+const HEAD = {
+  portrait: `${IMG}/me-colour.webp`,
+  helmet: `${IMG}/helmet-fit.webp`,
+  glass: `${IMG}/helmet-glass.webp`,
+};
 
 const statement =
   "Anyone can see a screen. I care about what holds it up: the order, the spacing, the question you never had to ask.";
@@ -90,6 +94,33 @@ export default function Concept() {
       );
     });
 
+    // The hero closes down to a small picture while the name runs behind it.
+    mm.add(
+      { motion: "(prefers-reduced-motion: no-preference)", narrow: "(max-width: 860px)" },
+      ({ conditions }) => {
+        if (!conditions?.motion) return;
+        const small = conditions.narrow;
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: `.${s.hero}`, start: "top top", end: "bottom bottom", scrub: true },
+          })
+          .fromTo(
+            `.${s.frame}`,
+            { clipPath: "inset(0% 0% 0% 0% round 0px)" },
+            {
+              clipPath: small ? "inset(22% 17% 38% 17% round 6px)" : "inset(19% 34% 33% 34% round 6px)",
+              duration: 1,
+              ease: "power1.inOut",
+            },
+            0,
+          )
+          .fromTo(`.${s.hero} .${s.view}`, { scale: 1 }, { scale: small ? 0.72 : 0.66, duration: 1, ease: "power1.inOut" }, 0)
+          .to(`.${s.front}`, { autoAlpha: 0, duration: 0.2 }, 0)
+          .fromTo("[data-row]", { xPercent: (i: number) => (i ? -42 : -4) }, { xPercent: (i: number) => (i ? -12 : -34), duration: 1.25 }, 0);
+      },
+    );
+
     // Each chapter settles back as the next one slides over it.
     mm.add("(prefers-reduced-motion: no-preference) and (min-width: 861px)", () => {
       gsap.utils.toArray<HTMLElement>(`.${s.chapter}`).forEach((el, i, all) => {
@@ -102,11 +133,6 @@ export default function Concept() {
           scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true },
         });
       });
-      gsap.to(`.${s.heroInner}`, {
-        yPercent: -12,
-        ease: "none",
-        scrollTrigger: { trigger: `.${s.statement}`, start: "top bottom", end: "top top", scrub: true },
-      });
     });
 
     return () => mm.revert();
@@ -115,44 +141,46 @@ export default function Concept() {
   return (
     <div ref={root} className={s.page}>
       <header className={s.header} data-state={menu}>
-        <a href="#top">Nivrutti Dandekar</a>
+        <a href="#top" className={s.logo}>
+          Nivrutti <br />
+          Dandekar
+        </a>
         <div className={s.links}>
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="#contact" className={s.button}>Contact</a>
         </div>
       </header>
 
       <main>
         <section id="top" className={s.hero}>
-          <HoverReveal
-            className={s.heroInner}
-            rest={{ x: 0.5, y: 0.36 }}
-            restNarrow={{ x: 0.5, y: 0.34 }}
-            size={0.27}
-          >
-            <svg className={s.stripes} viewBox="0 0 1499 2000" aria-hidden="true">
-              <path fill="var(--ink-navy)" d="M1025 0h75L225 2000h-75z" />
-              <path fill="#fff" d="M1130 0h30L285 2000h-30z" />
-              <path fill="var(--gold)" d="M1190 0h75L390 2000h-75z" />
-            </svg>
-            <Image
-              src={`${IMG}/portrait-print.webp`}
-              alt="Nivrutti smiling at the camera in a charcoal double-breasted suit"
-              width={1499}
-              height={2000}
-              preload
-              sizes="(max-width: 860px) 260vw, 150vh"
-              className={s.portrait}
-              data-under={`${IMG}/helmet-full.webp`}
-            />
-            <p className={s.intro}>
-              I’m a product designer. I design what people see, and the structure that makes it work.
-            </p>
-            <h1 className={s.name}>
-              <span>Nivrutti</span> <span>Dandekar</span>
-            </h1>
-          </HoverReveal>
+          <div className={s.stage}>
+            <div className={s.rows} aria-hidden="true">
+              <p data-row>{"Nivrutti Dandekar ".repeat(4)}</p>
+              <p data-row>{"Product designer ".repeat(4)}</p>
+            </div>
+            <div className={s.frame}>
+              <FluidReveal className={s.view} {...HEAD}>
+                <Image
+                  src={HEAD.portrait}
+                  alt="Nivrutti smiling at the camera in a charcoal double-breasted suit"
+                  width={1629}
+                  height={1860}
+                  preload
+                  unoptimized
+                  className={s.portrait}
+                  data-portrait
+                />
+              </FluidReveal>
+              <div className={s.front}>
+                <h1 className={s.pitch}>Product designer making complicated things feel simple.</h1>
+                <Link href="/projects/cranial-space" className={s.pick}>
+                  <Image src={`${IMG}/cranial.webp`} alt="" width={1440} height={1024} sizes="240px" />
+                  <span>See Cranial Space</span>
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className={s.statement}>
@@ -239,23 +267,17 @@ export default function Concept() {
 
         {/* The hero in reverse: helmet on, and the pointer takes it off. */}
         <section id="contact" className={s.contact}>
-          <HoverReveal
-            className={s.contactInner}
-            fill={RED}
-            rest={{ x: 0.7, y: 0.36 }}
-            restNarrow={{ x: 0.5, y: 0.66 }}
-            size={0.27}
-          >
-            <div className={s.portrait} data-under={`${IMG}/portrait-print.webp`}>
-              <Image src={`${IMG}/portrait-print.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
-              <Image src={`${IMG}/helmet-full.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+          <FluidReveal className={s.view} {...HEAD} reverse>
+            <div className={s.portrait} data-portrait>
+              <Image src={HEAD.portrait} alt="" width={1629} height={1860} unoptimized />
+              <Image src={HEAD.helmet} alt="" width={1629} height={1860} unoptimized />
             </div>
-            <div className={s.contactCopy}>
-              <h2 className={s.contactTitle}>Let’s build yours.</h2>
-              <a href="mailto:nivrutti.dandekar@gmail.com">nivrutti.dandekar@gmail.com</a>
-              <a href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/">LinkedIn</a>
-            </div>
-          </HoverReveal>
+          </FluidReveal>
+          <div className={s.contactCopy}>
+            <h2 className={s.contactTitle}>Let’s build yours.</h2>
+            <a href="mailto:nivrutti.dandekar@gmail.com">nivrutti.dandekar@gmail.com</a>
+            <a href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/">LinkedIn</a>
+          </div>
         </section>
       </main>
     </div>

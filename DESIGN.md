@@ -1,11 +1,12 @@
 # Design
 
-A printed race poster. Nivrutti is in two inks; the helmet is the only thing in
-full colour. Everything around that one moment stays flat and quiet.
+Light, open and quiet, so one thing can be loud: Nivrutti's face at full size,
+and a helmet that runs over it like liquid wherever the pointer goes.
 
-Direction taken from three sites Nivrutti chose: landonorris.com (the helmet
-reveal), sergioaoun.com (scale and storytelling) and gavalian.com (work on solid
-colour). Their look and assets are not copied.
+The hero follows landonorris.com closely, at Nivrutti's request: the large colour
+portrait, the glass helmet, the liquid reveal, the drifting ground and the scroll
+that closes the hero down to a small picture. Storytelling follows
+sergioaoun.com, and the work grid follows gavalian.com.
 
 Tokens live in `src/app/concept/concept.module.css`. Use the names, not values.
 
@@ -13,38 +14,38 @@ Tokens live in `src/app/concept/concept.module.css`. Use the names, not values.
 
 | Token | Value | Role |
 |---|---|---|
-| `--red` | #c8102e | Opening and closing sections |
-| `--navy` | #141c44 | Statement section |
-| `--gold` | #f4b73b | About section, one stripe |
-| `--ink-navy` | #0f122e | Dark ink of the portrait, one stripe |
-| `--ink` | #16121a | Text on light, scrolled header |
-| `--paper` | #e8eaf0 | Page and work index background |
+| `--paper` | #f2f4f7 | Hero, work index and contact background |
+| `--ink` | #10131f | Text on light, header once scrolled |
+| `--navy` | #0d1230 | Behind the closing hero, and the statement |
+| `--red` | #dd0a2c | Contact button, second name row, About section |
 
-White text on red, navy and ink. `--ink` text on gold and paper. Each project
-keeps its own background colour. There is no dark mode.
+White text on navy and red. Each project keeps its own background colour. There
+is no dark mode.
 
 ## Typography
 
-Archivo only. Headings: 75% width, weight 900, line height 0.84 to 0.9. Body:
-normal width, 19px (18px on small screens), line height about 1.3, weight 500 to
-600 for lead text. Sentence case everywhere.
+Archivo only. Headings: 116% width, weight 800, tight tracking, line height 0.94
+to 1.02. Body: normal width, 19px (18px on small screens). Hero text stays small;
+the face is the headline. Sentence case everywhere.
 
 ## Spacing and shape
 
 Side padding is `--pad`. Full-screen sections fill the viewport; the others use
-about 140px above and below. Flat colour: no shadows or gradients, except the
-helmet's contact shadow and the scrim behind the name on small screens. Only
-product screens have rounded corners.
+about 140px above and below. Buttons and small pictures have a 6px radius. No
+shadows, except under the helmet.
 
 ## Components
 
-- Links: underlined, 2px. Focus: 3px outline in the text colour.
+- Button: red, one per view, for contact only.
+- Links: underlined, 2px. Focus: 3px outline.
 - Header: clear at the top, hides on scroll down, returns on `--ink` on scroll up.
 - Project image: a screen on a solid colour field, name and type underneath.
 
 ## Imagery and motion
 
-- Portraits: navy and white halftone, cut out. Never the plain colour photo.
-- Helmet: the supplied photo, unaltered. Opening puts it on, closing takes it off.
-- Stripes: navy, white, gold, in that order, only behind the opening portrait.
-- The helmet is the one special effect. With reduced motion it stays still.
+- Portrait: the supplied cut-out, in colour, never covered by text on desktop.
+- Helmet: the supplied photo, unaltered.
+- `FluidReveal` draws both. The hero opens with the helmet on and it runs off.
+  The contact section does the reverse.
+- With reduced motion the helmet stays partly on and nothing moves. Without WebGL
+  the plain portrait shows.
