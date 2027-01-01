@@ -44,7 +44,8 @@ shadows, except under the helmet.
 ## Imagery and motion
 
 - Portrait: the supplied cut-out, in colour, never covered by text on desktop.
-- Helmet: the supplied photo, unaltered.
+- Helmet: the supplied photo, unaltered. About 1.35 times as wide as the head,
+  hair included.
 - `FluidReveal` draws both. The hero opens with the helmet on and it runs off.
   The contact section does the reverse.
 - With reduced motion the helmet stays partly on and nothing moves. Without WebGL

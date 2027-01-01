@@ -11,9 +11,9 @@ import s from "./concept.module.css";
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
 const HEAD = {
-  portrait: `${IMG}/me-colour.webp`,
-  helmet: `${IMG}/helmet-fit.webp`,
-  glass: `${IMG}/helmet-glass.webp`,
+  portrait: `${IMG}/portrait-tee.webp`,
+  helmet: `${IMG}/helmet-worn.webp`,
+  glass: `${IMG}/helmet-outline.webp`,
 };
 
 const statement =
@@ -163,7 +163,7 @@ export default function Concept() {
               <FluidReveal className={s.view} {...HEAD}>
                 <Image
                   src={HEAD.portrait}
-                  alt="Nivrutti smiling at the camera in a charcoal double-breasted suit"
+                  alt="Nivrutti smiling at the camera in a black T-shirt"
                   width={1629}
                   height={1860}
                   preload

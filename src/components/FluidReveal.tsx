@@ -14,7 +14,7 @@ interface Props {
 }
 
 // Where the helmet sits in the portrait image, as fractions of its size.
-const HELMET = { x: 0.487, y: 0.3, w: 0.2, h: 0.195 };
+const HELMET = { x: 0.487, y: 0.29, w: 0.176, h: 0.17 };
 
 const VERTEX = `#version 300 es
 in vec2 at;
@@ -84,7 +84,7 @@ void main() {
   ground = mix(ground, vec3(.882, .898, .924), smoothstep(.27 - soft, .27 + soft, pool));
   vec2 s = p - shift;
   // Keep the lines from crossing the glass helmet.
-  float clear = smoothstep(.94, 1.08, length((s - box.xy - box.zw * vec2(.487, .3)) / (box.zw * vec2(.215, .215))));
+  float clear = smoothstep(.94, 1.08, length((s - box.xy - box.zw * vec2(.487, .29)) / (box.zw * vec2(.188, .188))));
   float level = noise(bent * 1.05 + vec2(20., time * .018)) * 5.5;
   float line = abs(fract(level) - .5) / fwidth(level);
   ground = mix(ground, vec3(.72, .75, .81), .75 * clear * (1. - smoothstep(.35, 1.25, line)));
