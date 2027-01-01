@@ -1,6 +1,6 @@
 export const profile = {
   name: "Nivrutti Dandekar",
-  email: "nivrutti.dandekar@gmail.com",
+  email: "work.nivrutti@gmail.com",
   linkedin: "https://www.linkedin.com/in/nivrutti-dandekar-71638768/",
   /** Use these titles, spelled this way, wherever a role is named. */
   roles: [
