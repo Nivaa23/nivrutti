@@ -149,7 +149,7 @@ export const projects: Project[] = [
     projectType: "Product Design",
     gradient: "linear-gradient(135deg, rgba(0,183,168,0.8), rgba(4,41,40,0.8))",
     accent: "#00E5D1",
-    thumbnail: "/assets/images/projects/novance-ai-white.png",
+    thumbnail: "/assets/images/projects/novance/mockup.webp",
     nextProjectId: "parul-university",
     sections: [
       {
@@ -175,9 +175,13 @@ export const projects: Project[] = [
         title: "Final Design",
         type: "bento",
         content: "The final dashboard layout optimizes data accessibility, providing simple navigation, real-time insights, and personalized suggestions.",
-        layoutType: "single",
+        layoutType: "bento-5",
         images: [
-          "/assets/images/projects/novance-ai-white.png"
+          "/assets/images/projects/novance/mockup.webp",
+          "/assets/images/projects/novance/home.webp",
+          "/assets/images/projects/novance/insights.webp",
+          "/assets/images/projects/novance/history.webp",
+          "/assets/images/projects/novance/permission.webp"
         ]
       },
       {
@@ -285,7 +289,7 @@ export const projects: Project[] = [
     projectType: "Eco-Platform Design",
     gradient: "linear-gradient(135deg, rgba(46,163,84,0.8), rgba(12,41,20,0.8))",
     accent: "#4DEB7E",
-    thumbnail: "/assets/images/projects/fama-white.png",
+    thumbnail: "/assets/images/projects/fama/mockup.webp",
     nextProjectId: "happihosts",
     sections: [
       {
@@ -318,9 +322,9 @@ export const projects: Project[] = [
         content: "The final design focuses on presenting agricultural initiatives through a structured and engaging digital experience.",
         layoutType: "bento-3",
         images: [
-          "/assets/images/projects/fama-center-white.png",
-          "/assets/images/projects/fama-landing.png",
-          "/assets/images/projects/fama-about.png"
+          "/assets/images/projects/fama/mockup.webp",
+          "/assets/images/projects/fama/landing.webp",
+          "/assets/images/projects/fama/about.webp"
         ]
       },
       {
@@ -348,7 +352,7 @@ export const projects: Project[] = [
     projectType: "SaaS Application",
     gradient: "linear-gradient(135deg, rgba(234,131,45,0.8), rgba(53,24,5,0.8))",
     accent: "#FFAA5A",
-    thumbnail: "/assets/images/projects/happihosts-white.png",
+    thumbnail: "/assets/images/projects/happihosts/mockup.webp",
     nextProjectId: "bombay-spices",
     sections: [
       {
@@ -381,11 +385,11 @@ export const projects: Project[] = [
         content: "The final platform delivers a singular, unified platform that simplified event creation, enabling hosts to manage RSVPs with an elegant UI.",
         layoutType: "bento-5",
         images: [
-          "/assets/images/projects/happihosts-cover-white.png",
-          "/assets/images/projects/happihosts-dash.png",
-          "/assets/images/projects/happihosts-editor.png",
-          "/assets/images/projects/happihosts-library.png",
-          "/assets/images/projects/happihosts-overview.png"
+          "/assets/images/projects/happihosts/mockup.webp",
+          "/assets/images/projects/happihosts/dash.webp",
+          "/assets/images/projects/happihosts/editor.webp",
+          "/assets/images/projects/happihosts/library.webp",
+          "/assets/images/projects/happihosts/overview.webp"
         ]
       },
       {
@@ -408,7 +412,7 @@ export const projects: Project[] = [
     projectType: "Internship Project",
     gradient: "linear-gradient(135deg, rgba(168,64,32,0.8), rgba(50,18,8,0.8))",
     accent: "#FF7344",
-    thumbnail: "/assets/images/projects/bombay-spices-white.png",
+    thumbnail: "/assets/images/projects/bombay/mockup.webp",
     nextProjectId: "snackstop-erp",
     sections: [
       {
@@ -463,11 +467,11 @@ export const projects: Project[] = [
         content: "The final design focuses on improving customer engagement through a digital loyalty experience.",
         layoutType: "bento-5",
         images: [
-          "/assets/images/projects/bombay-dashboard-white.png",
-          "/assets/images/projects/bombay-analytics.png",
-          "/assets/images/projects/bombay-inventory.png",
-          "/assets/images/projects/bombay-loyalty.png",
-          "/assets/images/projects/bombay-offers.png"
+          "/assets/images/projects/bombay/mockup.webp",
+          "/assets/images/projects/bombay/analytics.webp",
+          "/assets/images/projects/bombay/inventory.webp",
+          "/assets/images/projects/bombay/loyalty.webp",
+          "/assets/images/projects/bombay/offers.webp"
         ]
       },
       {
@@ -500,7 +504,7 @@ export const projects: Project[] = [
     projectType: "Enterprise Dashboard",
     gradient: "linear-gradient(135deg, rgba(41,105,176,0.8), rgba(9,27,47,0.8))",
     accent: "#61A5FA",
-    thumbnail: "/assets/images/projects/snack-stop-white.png",
+    thumbnail: "/assets/images/projects/snackstop/mockup.webp",
     nextProjectId: "hotspot-mobile",
     sections: [
       {
@@ -540,9 +544,13 @@ export const projects: Project[] = [
         title: "Final Design",
         type: "bento",
         content: "The final ERP dashboard interface features clean data widgets, threshold indicator colors, and visual graphs for real-time tracking.",
-        layoutType: "single",
+        layoutType: "bento-5",
         images: [
-          "/assets/images/projects/snack-stop-white.png"
+          "/assets/images/projects/snackstop/mockup.webp",
+          "/assets/images/projects/snackstop/sales.webp",
+          "/assets/images/projects/snackstop/inventory.webp",
+          "/assets/images/projects/snackstop/customers.webp",
+          "/assets/images/projects/snackstop/stores.webp"
         ]
       },
       {
@@ -575,7 +583,7 @@ export const projects: Project[] = [
     projectType: "Mobile Design",
     gradient: "linear-gradient(135deg, rgba(181,23,158,0.8), rgba(57,5,49,0.8))",
     accent: "#FF4DF0",
-    thumbnail: "/assets/images/projects/hotspot-mobile-white.png",
+    thumbnail: "/assets/images/projects/hotspot/mockup.webp",
     nextProjectId: "kotak-redesign",
     sections: [
       {
@@ -621,9 +629,13 @@ export const projects: Project[] = [
         title: "Final Design",
         type: "bento",
         content: "The final design features a responsive map interface, neon highlights, and custom widgets built to capture the nightlife energy.",
-        layoutType: "single",
+        layoutType: "bento-5",
         images: [
-          "/assets/images/projects/hotspot-mobile-white.png"
+          "/assets/images/projects/hotspot/mockup.webp",
+          "/assets/images/projects/hotspot/map.webp",
+          "/assets/images/projects/hotspot/friends.webp",
+          "/assets/images/projects/hotspot/activity.webp",
+          "/assets/images/projects/hotspot/entry.webp"
         ]
       },
       {
@@ -651,7 +663,7 @@ export const projects: Project[] = [
     projectType: "Mobile Redesign",
     gradient: "linear-gradient(135deg, rgba(204,0,0,0.8), rgba(60,4,4,0.8))",
     accent: "#FF4D4D",
-    thumbnail: "/assets/images/projects/kotak-redesign-white.png",
+    thumbnail: "/assets/images/projects/kotak/mockup.webp",
     nextProjectId: "utility-pay",
     sections: [
       {
@@ -701,9 +713,13 @@ export const projects: Project[] = [
         title: "Final Design",
         type: "bento",
         content: "The final application interface balances security requirements with frictionless UI, making everyday banking tasks feel immediate.",
-        layoutType: "single",
+        layoutType: "bento-5",
         images: [
-          "/assets/images/projects/kotak-redesign-white.png"
+          "/assets/images/projects/kotak/mockup.webp",
+          "/assets/images/projects/kotak/register.webp",
+          "/assets/images/projects/kotak/contact.webp",
+          "/assets/images/projects/kotak/language.webp",
+          "/assets/images/projects/kotak/settings.webp"
         ]
       },
       {
@@ -726,7 +742,7 @@ export const projects: Project[] = [
     projectType: "Mobile Application",
     gradient: "linear-gradient(135deg, rgba(15,163,180,0.8), rgba(4,45,50,0.8))",
     accent: "#38EDFC",
-    thumbnail: "/assets/images/projects/utility-pay-white.png",
+    thumbnail: "/assets/images/projects/utility/mockup.webp",
     nextProjectId: "punccrt",
     sections: [
       {
@@ -773,9 +789,13 @@ export const projects: Project[] = [
         title: "Final Design",
         type: "bento",
         content: "The final app features a clean, blue-green gradient, clear alerts, and an analytical dashboard for financial planning.",
-        layoutType: "single",
+        layoutType: "bento-5",
         images: [
-          "/assets/images/projects/utility-pay-white.png"
+          "/assets/images/projects/utility/mockup.webp",
+          "/assets/images/projects/utility/bills.webp",
+          "/assets/images/projects/utility/payments.webp",
+          "/assets/images/projects/utility/add.webp",
+          "/assets/images/projects/utility/signup.webp"
         ]
       },
       {
@@ -798,7 +818,7 @@ export const projects: Project[] = [
     projectType: "Academic Website",
     gradient: "linear-gradient(135deg, rgba(88,38,206,0.8), rgba(28,21,50,0.8))",
     accent: "#9D74FF",
-    thumbnail: "/assets/images/projects/punccrt-white.png",
+    thumbnail: "/assets/images/projects/punccrt/mockup.webp",
     nextProjectId: "cranial-space",
     sections: [
       {
@@ -850,9 +870,9 @@ export const projects: Project[] = [
         layoutType: "bento-3",
         variantClass: "punccrt-variant",
         images: [
-          "/assets/images/projects/punccrt/cover-white.png",
-          "/assets/images/projects/punccrt/theme.png",
-          "/assets/images/projects/punccrt/overview.png"
+          "/assets/images/projects/punccrt/mockup.webp",
+          "/assets/images/projects/punccrt/theme.webp",
+          "/assets/images/projects/punccrt/overview.webp"
         ]
       },
       {

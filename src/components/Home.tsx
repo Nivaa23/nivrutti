@@ -72,10 +72,10 @@ const chapters = [
 ];
 
 const more = [
-  { id: "happihosts", name: "Happihosts", type: "Invitations and RSVPs", image: "happihosts-library.png", color: "#E9B9A6" },
-  { id: "bombay-spices", name: "Bombay Spices", type: "Loyalty dashboard", image: "bombay-analytics.png", color: "#FF8A4C" },
-  { id: "snackstop-erp", name: "SnackStop", type: "Franchise dashboard", image: "snackstop/sales.png", color: "#8FBBFF" },
-  { id: "fama-agriculture", name: "FAMA", type: "Farming website", image: "fama-cover.png", color: "#2F6B3A" },
+  { id: "happihosts", name: "Happihosts", type: "Invitations and RSVPs", image: "happihosts/library.webp", color: "#E9B9A6" },
+  { id: "bombay-spices", name: "Bombay Spices", type: "Loyalty dashboard", image: "bombay/analytics.webp", color: "#FF8A4C" },
+  { id: "snackstop-erp", name: "SnackStop", type: "Franchise dashboard", image: "snackstop/sales.webp", color: "#8FBBFF" },
+  { id: "fama-agriculture", name: "FAMA", type: "Farming website", image: "fama/hero.webp", color: "#2F6B3A" },
 ];
 
 export default function Home() {
