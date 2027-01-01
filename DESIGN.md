@@ -18,7 +18,7 @@ Tokens live in `src/components/Home.module.css`. Use the names, not values.
 | `--paper` | #f2f4f7 | Hero, work index and contact background |
 | `--ink` | #10131f | Text on light, header once scrolled |
 | `--navy` | #0d1230 | Behind the closing hero, and the statement |
-| `--red` | #dd0a2c | Contact button, second name row, About section |
+| `--red` | #dd0a2c | Say hello button, role row in the hero, Toolkit section |
 
 White text on navy and red. Each project keeps its own background colour. There
 is no dark mode.
@@ -37,14 +37,18 @@ shadows, except under the helmet.
 
 ## Components
 
+- Order of the homepage: hero, tagline, About, Toolkit, project cards, contact, footer. People meet Nivrutti before the work.
+- Roles: only the titles in `src/lib/profile.ts`, spelled that way.
 - Button: red, one per view, for contact only.
 - Links: underlined, 2px. Focus: 3px outline.
-- Header: clear at the top, hides on scroll down, returns on `--ink` on scroll up.
-- Project image: a screen on a solid colour field, name and type underneath.
+- Navigation: the full name on one line, and a round button that opens three cards (Explore, Work, Connect). After the first screen only the button stays. Same on every page.
+- Toolkit: three cards held like a hand. Hover or the button deals them out; on phones they stack.
+- Footer: the full name on one line across the page.
+- Project image: a screen on a solid colour field, name and type underneath. Mock-ups sit on white, never purple.
 
 ## Imagery and motion
 
-- Portrait: real photo of the head on a black T-shirt, in colour, no AI retouching of the face, never covered by text on desktop.
+- Portrait: real photo of the head on a black T-shirt, in colour, enlarged from the original photo without reshaping the face, never covered by text on desktop.
 - Helmet: the supplied photo, unaltered. About 1.35 times as wide as the head,
   hair included.
 - Mesh: a wireframe of that helmet. A curved slice scans it from crown to chin

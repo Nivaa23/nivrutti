@@ -51,13 +51,13 @@ export const projects: Project[] = [
     caption: "A collaborative platform designed to help UI/UX Designers grow through community critique.",
     categories: ["concept", "product"],
     tags: ["Web Platform", "UI/UX", "Community"],
-    role: "Lead Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "UX Design & Strategy",
     gradient: "linear-gradient(135deg, rgba(88,38,206,0.8), rgba(28,21,50,0.8))",
     accent: "#9D74FF",
-    thumbnail: "/assets/images/projects/cranial-space.png",
+    thumbnail: "/assets/images/projects/cranial/cover.webp",
     nextProjectId: "novance-ai",
     sections: [
       {
@@ -122,11 +122,11 @@ export const projects: Project[] = [
         content: "The final design system was focused on clarity, accessibility, and community interaction. Below is the high-fidelity representation of the core experience.",
         layoutType: "bento-5",
         images: [
-          "/assets/images/projects/cranial-center.png",
-          "/assets/images/projects/cranial-analytics.png",
-          "/assets/images/projects/cranial-community.png",
-          "/assets/images/projects/cranial-feedbacks.png",
-          "/assets/images/projects/cranial-dashboard.png"
+          "/assets/images/projects/cranial/dashboard.webp",
+          "/assets/images/projects/cranial/home.webp",
+          "/assets/images/projects/cranial/community.webp",
+          "/assets/images/projects/cranial/features.webp",
+          "/assets/images/projects/cranial/onboarding.webp"
         ]
       },
       {
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     projectType: "Product Design",
     gradient: "linear-gradient(135deg, rgba(0,183,168,0.8), rgba(4,41,40,0.8))",
     accent: "#00E5D1",
-    thumbnail: "/assets/images/projects/novance-ai.png",
+    thumbnail: "/assets/images/projects/novance-ai-white.png",
     nextProjectId: "parul-university",
     sections: [
       {
@@ -177,7 +177,7 @@ export const projects: Project[] = [
         content: "The final dashboard layout optimizes data accessibility, providing simple navigation, real-time insights, and personalized suggestions.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/novance-ai.png"
+          "/assets/images/projects/novance-ai-white.png"
         ]
       },
       {
@@ -204,13 +204,13 @@ export const projects: Project[] = [
     caption: "Redesigned university portal aimed at improving usability.",
     categories: ["dashboard", "ux"],
     tags: ["Redesign", "Web App", "Education"],
-    role: "Lead UI/UX Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Academic Portal Redesign",
     gradient: "linear-gradient(135deg, rgba(212,50,60,0.8), rgba(43,9,12,0.8))",
     accent: "#FF4D5A",
-    thumbnail: "/assets/images/projects/parul-university.png",
+    thumbnail: "/assets/images/projects/parul-university-white.png",
     nextProjectId: "fama-agriculture",
     sections: [
       {
@@ -262,7 +262,7 @@ export const projects: Project[] = [
         content: "The final layout integrates dynamic widgets, clear typography, and a simplified workflow to reduce student task completion time.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/parul-university.png"
+          "/assets/images/projects/parul-university-white.png"
         ]
       },
       {
@@ -279,13 +279,13 @@ export const projects: Project[] = [
     caption: "Modern web platform built to promote sustainable agriculture.",
     categories: ["web"],
     tags: ["Web Platform", "Sustainability", "Community"],
-    role: "Lead Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Eco-Platform Design",
     gradient: "linear-gradient(135deg, rgba(46,163,84,0.8), rgba(12,41,20,0.8))",
     accent: "#4DEB7E",
-    thumbnail: "/assets/images/projects/fama.png",
+    thumbnail: "/assets/images/projects/fama-white.png",
     nextProjectId: "happihosts",
     sections: [
       {
@@ -318,7 +318,7 @@ export const projects: Project[] = [
         content: "The final design focuses on presenting agricultural initiatives through a structured and engaging digital experience.",
         layoutType: "bento-3",
         images: [
-          "/assets/images/projects/fama-center.png",
+          "/assets/images/projects/fama-center-white.png",
           "/assets/images/projects/fama-landing.png",
           "/assets/images/projects/fama-about.png"
         ]
@@ -342,13 +342,13 @@ export const projects: Project[] = [
     caption: "A seamless platform for creating beautiful digital invitations.",
     categories: ["web"],
     tags: ["Web App", "Event Management", "SaaS"],
-    role: "Lead UX Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "SaaS Application",
     gradient: "linear-gradient(135deg, rgba(234,131,45,0.8), rgba(53,24,5,0.8))",
     accent: "#FFAA5A",
-    thumbnail: "/assets/images/projects/happihosts.png",
+    thumbnail: "/assets/images/projects/happihosts-white.png",
     nextProjectId: "bombay-spices",
     sections: [
       {
@@ -381,7 +381,7 @@ export const projects: Project[] = [
         content: "The final platform delivers a singular, unified platform that simplified event creation, enabling hosts to manage RSVPs with an elegant UI.",
         layoutType: "bento-5",
         images: [
-          "/assets/images/projects/happihosts-cover.png",
+          "/assets/images/projects/happihosts-cover-white.png",
           "/assets/images/projects/happihosts-dash.png",
           "/assets/images/projects/happihosts-editor.png",
           "/assets/images/projects/happihosts-library.png",
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     projectType: "Internship Project",
     gradient: "linear-gradient(135deg, rgba(168,64,32,0.8), rgba(50,18,8,0.8))",
     accent: "#FF7344",
-    thumbnail: "/assets/images/projects/bombay-spices.png",
+    thumbnail: "/assets/images/projects/bombay-spices-white.png",
     nextProjectId: "snackstop-erp",
     sections: [
       {
@@ -463,7 +463,7 @@ export const projects: Project[] = [
         content: "The final design focuses on improving customer engagement through a digital loyalty experience.",
         layoutType: "bento-5",
         images: [
-          "/assets/images/projects/bombay-dashboard.png",
+          "/assets/images/projects/bombay-dashboard-white.png",
           "/assets/images/projects/bombay-analytics.png",
           "/assets/images/projects/bombay-inventory.png",
           "/assets/images/projects/bombay-loyalty.png",
@@ -500,7 +500,7 @@ export const projects: Project[] = [
     projectType: "Enterprise Dashboard",
     gradient: "linear-gradient(135deg, rgba(41,105,176,0.8), rgba(9,27,47,0.8))",
     accent: "#61A5FA",
-    thumbnail: "/assets/images/projects/snack-stop.png",
+    thumbnail: "/assets/images/projects/snack-stop-white.png",
     nextProjectId: "hotspot-mobile",
     sections: [
       {
@@ -542,7 +542,7 @@ export const projects: Project[] = [
         content: "The final ERP dashboard interface features clean data widgets, threshold indicator colors, and visual graphs for real-time tracking.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/snack-stop.png"
+          "/assets/images/projects/snack-stop-white.png"
         ]
       },
       {
@@ -569,13 +569,13 @@ export const projects: Project[] = [
     caption: "A nightlife discovery app that helps users find nearby bars with real-time tracking.",
     categories: ["concept", "product"],
     tags: ["Mobile App", "Consumer", "Maps"],
-    role: "Lead UI/UX Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Design",
     gradient: "linear-gradient(135deg, rgba(181,23,158,0.8), rgba(57,5,49,0.8))",
     accent: "#FF4DF0",
-    thumbnail: "/assets/images/projects/hotspot-mobile.png",
+    thumbnail: "/assets/images/projects/hotspot-mobile-white.png",
     nextProjectId: "kotak-redesign",
     sections: [
       {
@@ -623,7 +623,7 @@ export const projects: Project[] = [
         content: "The final design features a responsive map interface, neon highlights, and custom widgets built to capture the nightlife energy.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/hotspot-mobile.png"
+          "/assets/images/projects/hotspot-mobile-white.png"
         ]
       },
       {
@@ -645,13 +645,13 @@ export const projects: Project[] = [
     caption: "A secure and user-friendly mobile banking login experience.",
     categories: ["ux"],
     tags: ["Redesign", "Mobile App", "FinTech"],
-    role: "Lead UI/UX Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Redesign",
     gradient: "linear-gradient(135deg, rgba(204,0,0,0.8), rgba(60,4,4,0.8))",
     accent: "#FF4D4D",
-    thumbnail: "/assets/images/projects/kotak-redesign.png",
+    thumbnail: "/assets/images/projects/kotak-redesign-white.png",
     nextProjectId: "utility-pay",
     sections: [
       {
@@ -703,7 +703,7 @@ export const projects: Project[] = [
         content: "The final application interface balances security requirements with frictionless UI, making everyday banking tasks feel immediate.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/kotak-redesign.png"
+          "/assets/images/projects/kotak-redesign-white.png"
         ]
       },
       {
@@ -720,13 +720,13 @@ export const projects: Project[] = [
     caption: "Mobile-first fintech app for billing management in one simple dashboard.",
     categories: ["concept", "product"],
     tags: ["Mobile App", "FinTech", "Utility"],
-    role: "Lead UI/UX Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Application",
     gradient: "linear-gradient(135deg, rgba(15,163,180,0.8), rgba(4,45,50,0.8))",
     accent: "#38EDFC",
-    thumbnail: "/assets/images/projects/utility-pay.png",
+    thumbnail: "/assets/images/projects/utility-pay-white.png",
     nextProjectId: "punccrt",
     sections: [
       {
@@ -775,7 +775,7 @@ export const projects: Project[] = [
         content: "The final app features a clean, blue-green gradient, clear alerts, and an analytical dashboard for financial planning.",
         layoutType: "single",
         images: [
-          "/assets/images/projects/utility-pay.png"
+          "/assets/images/projects/utility-pay-white.png"
         ]
       },
       {
@@ -792,13 +792,13 @@ export const projects: Project[] = [
     caption: "Informative conference website designed for seamless registration.",
     categories: ["web"],
     tags: ["Web Design", "Conference", "Academic"],
-    role: "Lead Designer",
+    role: "UI/UX Designer",
     duration: "2-3 Weeks",
     tools: ["Figma"],
     projectType: "Academic Website",
     gradient: "linear-gradient(135deg, rgba(88,38,206,0.8), rgba(28,21,50,0.8))",
     accent: "#9D74FF",
-    thumbnail: "/assets/images/projects/punccrt.png",
+    thumbnail: "/assets/images/projects/punccrt-white.png",
     nextProjectId: "cranial-space",
     sections: [
       {
@@ -850,7 +850,7 @@ export const projects: Project[] = [
         layoutType: "bento-3",
         variantClass: "punccrt-variant",
         images: [
-          "/assets/images/projects/punccrt/cover.png",
+          "/assets/images/projects/punccrt/cover-white.png",
           "/assets/images/projects/punccrt/theme.png",
           "/assets/images/projects/punccrt/overview.png"
         ]

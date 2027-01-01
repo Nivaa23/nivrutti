@@ -6,12 +6,16 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FluidReveal from "@/components/FluidReveal";
+import Footer from "@/components/Footer";
+import Navigation from "@/components/Navigation";
+import Toolkit from "@/components/Toolkit";
+import { profile } from "@/lib/profile";
 import s from "./Home.module.css";
 
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
 const HEAD = {
-  portrait: `${IMG}/portrait-sharp.webp`,
+  portrait: `${IMG}/portrait-hd.webp`,
   helmet: `${IMG}/helmet-fitted.webp`,
   mesh: `${IMG}/helmet-mesh.webp`,
 };
@@ -19,13 +23,28 @@ const HEAD = {
 const statement =
   "Anyone can see a screen. I care about what holds it up: the order, the spacing, the question you never had to ask.";
 
+const stories = [
+  {
+    title: "The journey",
+    text: "My journey into UI/UX design began with a deep curiosity about how people interact with digital products. I’m passionate about designing experiences that feel intuitive, meaningful and effortless for users.",
+  },
+  {
+    title: "The craft",
+    text: "Currently pursuing my Bachelor’s degree, I complement my academic learning with hands-on project experience, focusing on solving real problems through thoughtful, user-centered design. I enjoy balancing aesthetics with functionality to create interfaces that are both engaging and highly usable.",
+  },
+  {
+    title: "The inspiration",
+    text: "Outside of design, I draw inspiration from modern architecture, travel and Formula One. They shape the way I think about structure, precision and experience.",
+  },
+];
+
 const chapters = [
   {
     id: "cranial-space",
     name: "Cranial Space",
-    image: "cranial",
-    size: [1440, 1024],
-    tone: s.lavender,
+    image: `${WORK}/cranial/dashboard.webp`,
+    size: [2000, 1333],
+    tone: s.sky,
     kind: s.wide,
     before: "Designers were getting random, subjective feedback from social media.",
     after: "I gave critique a structure: a score, a thread, and a report you can put in your portfolio.",
@@ -33,7 +52,7 @@ const chapters = [
   {
     id: "hotspot-mobile",
     name: "HotSpot",
-    image: "hotspot",
+    image: `${IMG}/hotspot.webp`,
     size: [585, 1266],
     tone: s.ink,
     kind: s.phone,
@@ -43,7 +62,7 @@ const chapters = [
   {
     id: "novance-ai",
     name: "Novance AI",
-    image: "novance",
+    image: `${IMG}/novance.webp`,
     size: [585, 1266],
     tone: s.mint,
     kind: s.phone,
@@ -61,21 +80,17 @@ const more = [
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
-  const [menu, setMenu] = useState<"top" | "hidden" | "shown">("top");
+  const [copied, setCopied] = useState(false);
 
-  // The menu steps aside while you read on, and returns when you scroll back.
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < 40) setMenu("top");
-      else if (Math.abs(y - last) < 6) return;
-      else setMenu(y > last ? "hidden" : "shown");
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -121,6 +136,26 @@ export default function Home() {
       },
     );
 
+    // The photo opens up, and the roles line up, as they arrive.
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        `.${s.photo} > div`,
+        { clipPath: "inset(18% 14% 18% 14% round 6px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 6px)",
+          ease: "none",
+          scrollTrigger: { trigger: `.${s.photo}`, start: "top 95%", end: "top 25%", scrub: true },
+        },
+      );
+      gsap.utils.toArray<HTMLElement>("[data-role]").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { x: () => window.innerWidth * (0.1 + (i % 3) * 0.08) },
+          { x: 0, ease: "power1.out", scrollTrigger: { trigger: el.parentElement, start: () => `top+=${el.offsetTop - el.parentElement!.offsetTop} bottom`, end: "+=55%", scrub: true } },
+        );
+      });
+    });
+
     // Each chapter settles back as the next one slides over it.
     mm.add("(prefers-reduced-motion: no-preference) and (min-width: 861px)", () => {
       gsap.utils.toArray<HTMLElement>(`.${s.chapter}`).forEach((el, i, all) => {
@@ -140,24 +175,14 @@ export default function Home() {
 
   return (
     <div ref={root} className={s.page}>
-      <header className={s.header} data-state={menu}>
-        <a href="#top" className={s.logo}>
-          Nivrutti <br />
-          Dandekar
-        </a>
-        <div className={s.links}>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact" className={s.button}>Contact</a>
-        </div>
-      </header>
+      <Navigation />
 
       <main>
         <section id="top" className={s.hero}>
           <div className={s.stage}>
             <div className={s.rows} aria-hidden="true">
-              <p data-row>{"Nivrutti Dandekar ".repeat(4)}</p>
-              <p data-row>{"Product designer ".repeat(4)}</p>
+              <p data-row>{`${profile.name} `.repeat(4)}</p>
+              <p data-row>{`${profile.roles.join("  ")}  `}</p>
             </div>
             <div className={s.frame}>
               <FluidReveal className={s.view} {...HEAD}>
@@ -173,11 +198,7 @@ export default function Home() {
                 />
               </FluidReveal>
               <div className={s.front}>
-                <h1 className={s.pitch}>Product designer making complicated things feel simple.</h1>
-                <Link href="/projects/cranial-space" className={s.pick}>
-                  <Image src={`${IMG}/cranial.webp`} alt="" width={1440} height={1024} sizes="240px" />
-                  <span>See Cranial Space</span>
-                </Link>
+                <h1 className={s.pitch}>Product Designer making complicated things feel simple.</h1>
               </div>
             </div>
           </div>
@@ -193,6 +214,46 @@ export default function Home() {
           </p>
         </section>
 
+        <section id="about" className={s.about}>
+          <div className={s.aboutTop}>
+            <div>
+              <h2 className={s.aboutTitle}>Designing with purpose and empathy</h2>
+              <div className={s.stories}>
+                {stories.map((story) => (
+                  <div key={story.title}>
+                    <h3>{story.title}</h3>
+                    <p>{story.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className={s.photo}>
+              <div>
+                <Image
+                  src="/assets/images/profile.jpg"
+                  alt="Nivrutti on a sofa in a maroon kurta, resting their head on one hand and smiling"
+                  width={768}
+                  height={1024}
+                  sizes="(max-width: 860px) 100vw, 38vw"
+                />
+              </div>
+              <figcaption>Open to opportunities</figcaption>
+            </figure>
+          </div>
+          <div className={s.roles}>
+            <h3>What I work as</h3>
+            <ul>
+              {profile.roles.map((role) => (
+                <li key={role} data-role>
+                  {role}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <Toolkit />
+
         <div id="work">
           {chapters.map((c) => (
             <section key={c.id} className={`${s.chapter} ${c.tone}`}>
@@ -207,7 +268,7 @@ export default function Home() {
                 </div>
                 <div className={s.screen}>
                   <Image
-                    src={`${IMG}/${c.image}.webp`}
+                    src={c.image}
                     alt={`${c.name} main screen`}
                     width={c.size[0]}
                     height={c.size[1]}
@@ -245,26 +306,6 @@ export default function Home() {
           </Link>
         </section>
 
-        <section id="about" className={s.about}>
-          <h2 className={s.aboutText}>
-            Buildings taught me structure. Formula One taught me speed. People teach me the rest.
-          </h2>
-          <div className={s.aboutCols}>
-            <p>
-              I like modern architecture because a good building tells you where to go without a sign. I
-              want software to do the same.
-            </p>
-            <p>
-              I like Formula One because races are won by finding the small thing that slows you down. I
-              look for it in every flow.
-            </p>
-            <p>
-              I do research, wireframes, prototypes and design systems, mostly in Figma. Then I watch
-              someone use it, and start again.
-            </p>
-          </div>
-        </section>
-
         {/* The hero in reverse: helmet on, and the pointer takes it off. */}
         <section id="contact" className={s.contact}>
           <FluidReveal className={s.view} {...HEAD} reverse>
@@ -274,12 +315,26 @@ export default function Home() {
             </div>
           </FluidReveal>
           <div className={s.contactCopy}>
-            <h2 className={s.contactTitle}>Let’s build yours.</h2>
-            <a href="mailto:nivrutti.dandekar@gmail.com">nivrutti.dandekar@gmail.com</a>
-            <a href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/">LinkedIn</a>
+            <h2 className={s.contactTitle}>Let’s create something amazing together</h2>
+            <p>
+              I’m currently available for freelance projects and open to discussing new opportunities. Get in
+              touch if you want to collaborate.
+            </p>
+            <div className={s.actions}>
+              <a href={`mailto:${profile.email}`} className={s.button}>
+                Say hello
+              </a>
+              <button type="button" onClick={copyEmail} className={s.copyButton}>
+                <span aria-live="polite">{copied ? "Email copied" : "Copy my email"}</span>
+              </button>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </div>
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

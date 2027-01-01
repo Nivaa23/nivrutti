@@ -20,7 +20,7 @@ export function GET() {
       >
         <div style={{ fontSize: 100, letterSpacing: "-0.03em" }}>Nivrutti Dandekar</div>
         <div style={{ fontSize: 42, marginTop: 20, color: "#4746E5" }}>
-          UI/UX &amp; Product Designer
+          UI/UX Designer &amp; Product Designer
         </div>
       </div>
     ),

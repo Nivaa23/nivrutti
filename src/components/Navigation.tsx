@@ -1,196 +1,99 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import gsap from "gsap";
+import { profile } from "@/lib/profile";
+import s from "./Navigation.module.css";
 
-export default function Navigation() {
-  const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const isExpandedRef = useRef(false);
-  const navRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement[]>([]);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
+const cards = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About", href: "/#about" },
+      { label: "Skills", href: "/#skills" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  { title: "Work", links: [{ label: "All Projects", href: "/projects" }] },
+  {
+    title: "Connect",
+    links: [
+      { label: "LinkedIn", href: profile.linkedin },
+      { label: "Email Me", href: `mailto:${profile.email}` },
+    ],
+  },
+];
 
-  const calculateHeight = () => {
-    const navEl = navRef.current;
-    if (!navEl) return 320;
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const contentEl = navEl.querySelector(".card-nav-content");
-    if (contentEl) {
-      const topBar = isMobile ? 70 : 80;
-      const padding = isMobile ? 24 : 28;
-      const contentHeight = (contentEl as HTMLElement).scrollHeight;
-      return topBar + contentHeight + padding;
-    }
-    return isMobile ? 284 : 320;
-  };
+export default function Navigation({ onDark = false }: { onDark?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const button = useRef<HTMLButtonElement>(null);
 
-  const toggleMenu = () => {
-    const tl = tlRef.current;
-    if (!tl) return;
-    if (!isExpandedRef.current) {
-      setIsHamburgerOpen(true);
-      setIsExpanded(true);
-      isExpandedRef.current = true;
-      tl.play(0);
-    } else {
-      setIsHamburgerOpen(false);
-      isExpandedRef.current = false;
-      tl.eventCallback("onReverseComplete", () => setIsExpanded(false));
-      tl.reverse();
-    }
-  };
-
-  const closeMenu = () => {
-    if (!isExpandedRef.current) return;
-    setIsHamburgerOpen(false);
-    isExpandedRef.current = false;
-    tlRef.current?.eventCallback("onReverseComplete", () => setIsExpanded(false));
-    tlRef.current?.reverse();
-  };
-
+  // The name belongs to the first screen. After that only the button stays.
   useEffect(() => {
-    const navEl = navRef.current;
-    if (!navEl) return;
-
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    gsap.set(navEl, { height: isMobile ? 70 : 80, overflow: "hidden" });
-    gsap.set(cardsRef.current, { y: 50, opacity: 0 });
-
-    const tl = gsap.timeline({ paused: true });
-
-    tl.to(navEl, {
-      height: calculateHeight,
-      duration: 0.45,
-      ease: "power3.out",
-    });
-
-    tl.to(
-      cardsRef.current,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.4,
-        ease: "power3.out",
-        stagger: 0.08,
-      },
-      "-=0.15"
-    );
-
-    tlRef.current = tl;
-
-    const handleResize = () => {
-      if (!tlRef.current) return;
-      if (isExpandedRef.current) {
-        gsap.set(navEl, { height: calculateHeight() });
-      } else {
-        gsap.set(navEl, {
-          height: window.matchMedia("(max-width: 768px)").matches ? 70 : 80,
-        });
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => {
-      tl.kill();
-      tlRef.current = null;
-      window.removeEventListener("resize", handleResize);
-    };
+    const onScroll = () => setAtTop(window.scrollY < 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
+
   return (
-    <header
-      ref={navRef}
-      className={`glossy-header ${isExpanded ? "open" : ""}`}
-    >
-      <div className="glossy-header-top">
-        <Link
-          href="/"
-          aria-label="Home"
-          className="logo font-podium tracking-wider uppercase"
-          style={{ fontSize: "26px", letterSpacing: "0.05em" }}
-        >
-          ND.
+    <header className={s.header} data-open={open} data-top={atTop} data-dark={onDark}>
+      <div className={s.scrim} onClick={close} aria-hidden="true" />
+      <div className={s.bar}>
+        <Link href="/" className={s.logo} onClick={close} inert={!atTop && !open}>
+          {profile.name}
         </Link>
-
-        <div
-          className={`hamburger-menu ${isHamburgerOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          role="button"
-          aria-label={isExpanded ? "Close menu" : "Open menu"}
-          aria-expanded={isExpanded}
-          tabIndex={0}
-          onKeyDown={(e) => e.key === "Enter" && toggleMenu()}
+        <button
+          ref={button}
+          type="button"
+          className={s.toggle}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((v) => !v)}
         >
-          <div className="hamburger-line" />
-          <div className="hamburger-line" />
-        </div>
+          <span />
+          <span />
+        </button>
       </div>
-
-      <div className="card-nav-content" aria-hidden={!isExpanded}>
-        {/* Card 1 — Explore */}
-        <div
-          className="nav-card"
-          ref={(el) => { if (el) cardsRef.current[0] = el; }}
-          style={{ backgroundColor: "#1e1e1e", color: "#f4f1e8" }}
-        >
-          <div className="nav-card-label">Explore</div>
-          <div className="nav-card-links">
-            <Link className="nav-card-link" href="/" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Home
-            </Link>
-            <Link className="nav-card-link" href="/#about" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> About
-            </Link>
-            <Link className="nav-card-link" href="/#work" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Selected Work
-            </Link>
-            <Link className="nav-card-link" href="/#contact" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Contact
-            </Link>
+      <div role="navigation" id="site-menu" className={s.cards} aria-label="Main" inert={!open}>
+        {cards.map((card) => (
+          <div key={card.title} className={s.card}>
+            <h2>{card.title}</h2>
+            <ul>
+              {card.links.map((link) => (
+                <li key={link.label}>
+                  {link.href.startsWith("/") ? (
+                    <Link href={link.href} onClick={close}>{link.label}</Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      onClick={close}
+                      {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                    >
+                      {link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        {/* Card 2 — Work */}
-        <div
-          className="nav-card"
-          ref={(el) => { if (el) cardsRef.current[1] = el; }}
-          style={{ backgroundColor: "#2a2a2a", color: "#f4f1e8" }}
-        >
-          <div className="nav-card-label">Work</div>
-          <div className="nav-card-links">
-            <Link className="nav-card-link" href="/projects" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> All Projects
-            </Link>
-            <Link className="nav-card-link" href="/projects/cranial-space" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Featured Case
-            </Link>
-          </div>
-        </div>
-
-        {/* Card 3 — Connect */}
-        <div
-          className="nav-card"
-          ref={(el) => { if (el) cardsRef.current[2] = el; }}
-          style={{ backgroundColor: "#3a3a3a", color: "#f4f1e8" }}
-        >
-          <div className="nav-card-label">Connect</div>
-          <div className="nav-card-links">
-            <a
-              className="nav-card-link"
-              href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ArrowUpRight size={14} /> LinkedIn
-            </a>
-            <a className="nav-card-link" href="mailto:nivrutti.dandekar@gmail.com" onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Email Me
-            </a>
-          </div>
-        </div>
+        ))}
       </div>
     </header>
   );

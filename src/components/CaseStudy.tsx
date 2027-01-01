@@ -93,7 +93,7 @@ export default function CaseStudy({
       {/* Custom Cursor */}
       <div ref={cursorRef} className="custom-cursor"></div>
 
-      <Navigation />
+      <Navigation onDark />
 
       <main style={{ background: "#E4E4E4" }}>
         {/* Case Study Hero */}

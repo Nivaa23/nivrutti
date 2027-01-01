@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const site = {
   url: "https://nivruttidandekar.vercel.app",
   name: "Nivrutti Dandekar",
-  title: "Nivrutti Dandekar | UI/UX & Product Designer",
+  title: "Nivrutti Dandekar | UI/UX Designer & Product Designer",
   description:
     "I craft meaningful, intuitive and beautiful digital experiences that connect people with technology. Turning complex problems into elegant, user-centered solutions.",
 };
