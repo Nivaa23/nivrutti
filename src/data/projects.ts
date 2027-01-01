@@ -2,6 +2,7 @@ export interface ProjectSection {
   title: string;
   type: 'text' | 'list' | 'bento' | 'vision' | 'audit' | 'features';
   content?: string;
+  /** Supports **bold** markers. */
   items?: string[];
   sidebar?: {
     title: string;
@@ -13,10 +14,23 @@ export interface ProjectSection {
   images?: string[];
 }
 
+export const projectCategories = [
+  { id: "concept", label: "Concept / Experimental" },
+  { id: "dashboard", label: "Dashboard & Enterprise Tools" },
+  { id: "product", label: "Product Design" },
+  { id: "ux", label: "UX Case Studies - Redesign" },
+  { id: "web", label: "Web Platforms & Websites" },
+] as const;
+
+export type ProjectCategory = (typeof projectCategories)[number]["id"];
+
 export interface Project {
   id: string;
   name: string;
   tagline: string;
+  /** Short blurb for project cards and search/social descriptions. */
+  caption: string;
+  categories: ProjectCategory[];
   tags: string[];
   role: string;
   duration: string;
@@ -27,7 +41,6 @@ export interface Project {
   thumbnail: string;
   sections: ProjectSection[];
   nextProjectId: string;
-  nextProjectName: string;
 }
 
 export const projects: Project[] = [
@@ -35,6 +48,8 @@ export const projects: Project[] = [
     id: "cranial-space",
     name: "Cranial Space",
     tagline: "A platform designed to help UI/UX designers grow through structured feedback, community critique, and real-world design challenges.",
+    caption: "A collaborative platform designed to help UI/UX Designers grow through community critique.",
+    categories: ["concept", "product"],
     tags: ["Web Platform", "UI/UX", "Community"],
     role: "Lead Designer",
     duration: "2-3 Months",
@@ -44,7 +59,6 @@ export const projects: Project[] = [
     accent: "#9D74FF",
     thumbnail: "/assets/images/projects/cranial-space.png",
     nextProjectId: "novance-ai",
-    nextProjectName: "Novance AI",
     sections: [
       {
         title: "The Problem",
@@ -126,6 +140,8 @@ export const projects: Project[] = [
     id: "novance-ai",
     name: "Novance AI",
     tagline: "An AI-powered financial assistant that helps users understand, track, and improve their financial health with intuitive insights.",
+    caption: "An AI-powered platform focused on simplifying complex workflows.",
+    categories: ["product"],
     tags: ["Dashboard", "FinTech", "AI"],
     role: "UI/UX Designer",
     duration: "2-3 Months",
@@ -135,7 +151,6 @@ export const projects: Project[] = [
     accent: "#00E5D1",
     thumbnail: "/assets/images/projects/novance-ai.png",
     nextProjectId: "parul-university",
-    nextProjectName: "Parul University Student Portal",
     sections: [
       {
         title: "The Problem",
@@ -186,6 +201,8 @@ export const projects: Project[] = [
     id: "parul-university",
     name: "Parul University Student Portal",
     tagline: "A redesigned university dashboard focused on improving usability, accessibility, and information hierarchy for students.",
+    caption: "Redesigned university portal aimed at improving usability.",
+    categories: ["dashboard", "ux"],
     tags: ["Redesign", "Web App", "Education"],
     role: "Lead UI/UX Designer",
     duration: "2-3 Months",
@@ -195,7 +212,6 @@ export const projects: Project[] = [
     accent: "#FF4D5A",
     thumbnail: "/assets/images/projects/parul-university.png",
     nextProjectId: "fama-agriculture",
-    nextProjectName: "FAMA – Agricultural Platform",
     sections: [
       {
         title: "Problem Statement",
@@ -260,6 +276,8 @@ export const projects: Project[] = [
     id: "fama-agriculture",
     name: "FAMA – Agricultural Platform",
     tagline: "A web platform promoting sustainable agriculture and connecting communities with responsible farming initiatives.",
+    caption: "Modern web platform built to promote sustainable agriculture.",
+    categories: ["web"],
     tags: ["Web Platform", "Sustainability", "Community"],
     role: "Lead Designer",
     duration: "2-3 Months",
@@ -269,7 +287,6 @@ export const projects: Project[] = [
     accent: "#4DEB7E",
     thumbnail: "/assets/images/projects/fama.png",
     nextProjectId: "happihosts",
-    nextProjectName: "Happihosts",
     sections: [
       {
         title: "The Problem",
@@ -322,6 +339,8 @@ export const projects: Project[] = [
     id: "happihosts",
     name: "Happihosts",
     tagline: "An event management platform for creating, managing, and tracking invitations and RSVPs seamlessly.",
+    caption: "A seamless platform for creating beautiful digital invitations.",
+    categories: ["web"],
     tags: ["Web App", "Event Management", "SaaS"],
     role: "Lead UX Designer",
     duration: "2-3 Months",
@@ -331,7 +350,6 @@ export const projects: Project[] = [
     accent: "#FFAA5A",
     thumbnail: "/assets/images/projects/happihosts.png",
     nextProjectId: "bombay-spices",
-    nextProjectName: "Bombay Spices Dashboard",
     sections: [
       {
         title: "The Problem",
@@ -381,6 +399,8 @@ export const projects: Project[] = [
     id: "bombay-spices",
     name: "Bombay Spices Dashboard",
     tagline: "A loyalty and customer engagement dashboard for retail businesses to track rewards, promotions, and customer behavior.",
+    caption: "A multi-store grocery brand focused on enhancing customer loyalty and increasing sales through data-driven promotions.",
+    categories: ["dashboard", "product"],
     tags: ["Dashboard", "B2B", "Analytics"],
     role: "UI/UX Designer",
     duration: "3-4 Weeks",
@@ -390,7 +410,6 @@ export const projects: Project[] = [
     accent: "#FF7344",
     thumbnail: "/assets/images/projects/bombay-spices.png",
     nextProjectId: "snackstop-erp",
-    nextProjectName: "SnackStop ERP Dashboard",
     sections: [
       {
         title: "Problem Statement",
@@ -472,6 +491,8 @@ export const projects: Project[] = [
     id: "snackstop-erp",
     name: "SnackStop ERP Dashboard",
     tagline: "A centralized analytics dashboard for retail chains to monitor sales, inventory, and performance across stores.",
+    caption: "Comprehensive analytics dashboard providing real-time insights.",
+    categories: ["dashboard", "product"],
     tags: ["Dashboard", "ERP", "Enterprise"],
     role: "UI/UX Designer",
     duration: "2-3 Months",
@@ -481,7 +502,6 @@ export const projects: Project[] = [
     accent: "#61A5FA",
     thumbnail: "/assets/images/projects/snack-stop.png",
     nextProjectId: "hotspot-mobile",
-    nextProjectName: "HotSpot Mobile",
     sections: [
       {
         title: "Problem Statement",
@@ -546,6 +566,8 @@ export const projects: Project[] = [
     id: "hotspot-mobile",
     name: "HotSpot Mobile",
     tagline: "A nightlife discovery app helping users find events, track crowds, and explore venues in real-time.",
+    caption: "A nightlife discovery app that helps users find nearby bars with real-time tracking.",
+    categories: ["concept", "product"],
     tags: ["Mobile App", "Consumer", "Maps"],
     role: "Lead UI/UX Designer",
     duration: "2-3 Months",
@@ -555,7 +577,6 @@ export const projects: Project[] = [
     accent: "#FF4DF0",
     thumbnail: "/assets/images/projects/hotspot-mobile.png",
     nextProjectId: "kotak-redesign",
-    nextProjectName: "Kotak Mahindra Bank App",
     sections: [
       {
         title: "The Problem",
@@ -621,6 +642,8 @@ export const projects: Project[] = [
     id: "kotak-redesign",
     name: "Kotak Mahindra Bank App",
     tagline: "A simplified and user-friendly redesign of a banking app focusing on clarity, accessibility, and seamless transactions.",
+    caption: "A secure and user-friendly mobile banking login experience.",
+    categories: ["ux"],
     tags: ["Redesign", "Mobile App", "FinTech"],
     role: "Lead UI/UX Designer",
     duration: "2-3 Months",
@@ -630,7 +653,6 @@ export const projects: Project[] = [
     accent: "#FF4D4D",
     thumbnail: "/assets/images/projects/kotak-redesign.png",
     nextProjectId: "utility-pay",
-    nextProjectName: "Utility Pay",
     sections: [
       {
         title: "Problem Statement",
@@ -695,6 +717,8 @@ export const projects: Project[] = [
     id: "utility-pay",
     name: "Utility Pay",
     tagline: "A bill management app that helps users track, manage, and pay multiple utilities in one place.",
+    caption: "Mobile-first fintech app for billing management in one simple dashboard.",
+    categories: ["concept", "product"],
     tags: ["Mobile App", "FinTech", "Utility"],
     role: "Lead UI/UX Designer",
     duration: "2-3 Months",
@@ -704,7 +728,6 @@ export const projects: Project[] = [
     accent: "#38EDFC",
     thumbnail: "/assets/images/projects/utility-pay.png",
     nextProjectId: "punccrt",
-    nextProjectName: "PUNCCRT",
     sections: [
       {
         title: "Problem Statement",
@@ -766,6 +789,8 @@ export const projects: Project[] = [
     id: "punccrt",
     name: "PUNCCRT",
     tagline: "Designed the official website for Parul University's National Conference on Cancer Research & Therapy (PUNCCRT 2025) to streamline schedules, abstract submissions, and collaborations.",
+    caption: "Informative conference website designed for seamless registration.",
+    categories: ["web"],
     tags: ["Web Design", "Conference", "Academic"],
     role: "Lead Designer",
     duration: "2-3 Weeks",
@@ -775,7 +800,6 @@ export const projects: Project[] = [
     accent: "#9D74FF",
     thumbnail: "/assets/images/projects/punccrt.png",
     nextProjectId: "cranial-space",
-    nextProjectName: "Cranial Space",
     sections: [
       {
         title: "Problem Statement",
@@ -839,3 +863,7 @@ export const projects: Project[] = [
     ]
   }
 ];
+
+export function getProject(id: string) {
+  return projects.find((project) => project.id === id);
+}

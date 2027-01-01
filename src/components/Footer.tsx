@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
             <div className="footer-status-indicator">
               <span className="status-pulse-dot" />
-              <span>Available for Q3/Q4 Projects</span>
+              <span>Available for new projects</span>
             </div>
           </div>
 

@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nivrutti Dandekar – Portfolio
 
-## Getting Started
+Portfolio site for UI/UX and product designer Nivrutti Dandekar.
+Live at <https://nivruttidandekar.vercel.app>.
 
-First, run the development server:
+Built with Next.js (App Router), React and TypeScript, with GSAP, Lenis and
+Framer Motion for animation. Styling is plain CSS in `src/app/globals.css`.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it holds |
+|---|---|
+| `src/data/projects.ts` | All project content: text, tags, categories, images |
+| `src/lib/site.ts` | Site URL, name, default description, page metadata helper |
+| `src/app/page.tsx` | Homepage |
+| `src/components/ProjectsArchive.tsx` | `/projects` grid and filters |
+| `src/components/CaseStudy.tsx` | Case study layout used by `/projects/[id]` |
+| `public/assets/images/projects/` | Project images |
+| `archive-static-portfolio/` | The old static HTML site, for reference only |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a project
 
-## Learn More
+1. Put its images in `public/assets/images/projects/`.
+2. Add an entry to `projects` in `src/data/projects.ts`. Use `**text**` for bold in list items.
+3. Point another project's `nextProjectId` at it.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The page, its search description and its social preview are generated from that entry.
