@@ -9,7 +9,6 @@ export interface CardSpreadCard {
   alt?: string;
   title?: string;
   content?: React.ReactNode;
-  [key: string]: any;
 }
 
 export interface CardSpreadProps {
@@ -31,8 +30,6 @@ export interface CardSpreadProps {
   damping?: number;
   mass?: number;
   stagger?: number;
-  fit?: boolean;
-  maxScale?: number;
   interactive?: boolean;
   className?: string;
   style?: React.CSSProperties;
@@ -58,8 +55,6 @@ export default function CardSpread({
   damping = 16,
   mass = 1.0,
   stagger = 0.06,
-  fit = true,
-  maxScale = 1.0,
   interactive = true,
   className = "",
   style = {},

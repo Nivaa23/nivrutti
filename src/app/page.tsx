@@ -2,16 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { 
-  Crown, 
-  X, 
   Award, 
   ArrowUpRight, 
-  ChevronRight, 
-  Mail, 
-  FileText, 
   MessageCircle,
   Layers,
   Search,
@@ -29,13 +23,9 @@ import {
   Activity,
   FastForward,
   Sparkles,
-  CheckCircle2,
   Copy,
   Check,
-  Globe,
-  ArrowRight
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navigation from "@/components/Navigation";
@@ -44,9 +34,6 @@ import CardSpread from "@/components/CardSpread";
 
 
 export default function HomePage() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
   const containerRef = useRef<HTMLDivElement>(null);
   const revealImgRef = useRef<HTMLDivElement>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -200,7 +187,7 @@ export default function HomePage() {
                 }}
               >
                 <span className="cta-btn-bg"></span>
-                <span className="cta-btn-text">Start a project now</span>
+                <span className="cta-btn-text">View my work</span>
                 <span className="cta-btn-circle">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M5 13L13 5M13 5H6M13 5V12" stroke="white" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/>
@@ -327,7 +314,6 @@ export default function HomePage() {
                 damping={17}
                 mass={1.0}
                 stagger={0.06}
-                fit={true}
                 interactive={true}
                 className="skills-card-spread-wrapper"
                 cards={[
