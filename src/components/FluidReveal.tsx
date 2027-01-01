@@ -253,7 +253,7 @@ export default function FluidReveal({ children, className, portrait, helmet, gla
       gl.uniform2f(wetting.at("to"), spot.x, height - spot.y);
       gl.uniform2f(wetting.at("head"), m.x, height - m.y);
       gl.uniform2f(wetting.at("headSize"), reach.x, reach.y);
-      gl.uniform1f(wetting.at("radius"), rect.h * 0.135);
+      gl.uniform1f(wetting.at("radius"), rect.h * (reverse ? 0.17 : 0.135));
       gl.uniform1f(wetting.at("time"), time);
       gl.uniform1f(wetting.at("dry"), still.matches ? 0 : dt * 0.62);
       // The page opens with the helmet fully on, then it runs off.
