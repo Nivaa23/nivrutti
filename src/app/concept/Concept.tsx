@@ -139,7 +139,7 @@ export default function Concept() {
               preload
               sizes="(max-width: 860px) 260vw, 150vh"
               className={s.portrait}
-              data-under={`${IMG}/helmet.webp`}
+              data-under={`${IMG}/helmet-front.webp`}
             />
             <p className={s.intro}>
               I’m a product designer. I design what people see, and the structure that makes it work.
@@ -243,7 +243,7 @@ export default function Concept() {
           >
             <div className={s.portrait} data-under={`${IMG}/portrait.webp`}>
               <Image src={`${IMG}/portrait.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
-              <Image src={`${IMG}/helmet.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+              <Image src={`${IMG}/helmet-front.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
             </div>
             <div className={s.contactCopy}>
               <h2 className={s.contactTitle}>Let’s build yours.</h2>
