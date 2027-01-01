@@ -131,15 +131,20 @@ export default function Concept() {
             restNarrow={{ x: 0.5, y: 0.34 }}
             size={0.27}
           >
+            <svg className={s.stripes} viewBox="0 0 1499 2000" aria-hidden="true">
+              <path fill="var(--ink-navy)" d="M1025 0h75L225 2000h-75z" />
+              <path fill="#fff" d="M1130 0h30L285 2000h-30z" />
+              <path fill="var(--gold)" d="M1190 0h75L390 2000h-75z" />
+            </svg>
             <Image
-              src={`${IMG}/portrait.webp`}
+              src={`${IMG}/portrait-print.webp`}
               alt="Nivrutti smiling at the camera in a charcoal double-breasted suit"
               width={1499}
               height={2000}
               preload
               sizes="(max-width: 860px) 260vw, 150vh"
               className={s.portrait}
-              data-under={`${IMG}/helmet-front.webp`}
+              data-under={`${IMG}/helmet-full.webp`}
             />
             <p className={s.intro}>
               I’m a product designer. I design what people see, and the structure that makes it work.
@@ -241,9 +246,9 @@ export default function Concept() {
             restNarrow={{ x: 0.5, y: 0.66 }}
             size={0.27}
           >
-            <div className={s.portrait} data-under={`${IMG}/portrait.webp`}>
-              <Image src={`${IMG}/portrait.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
-              <Image src={`${IMG}/helmet-front.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+            <div className={s.portrait} data-under={`${IMG}/portrait-print.webp`}>
+              <Image src={`${IMG}/portrait-print.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
+              <Image src={`${IMG}/helmet-full.webp`} alt="" width={1499} height={2000} sizes="(max-width: 860px) 260vw, 150vh" />
             </div>
             <div className={s.contactCopy}>
               <h2 className={s.contactTitle}>Let’s build yours.</h2>

@@ -3,6 +3,7 @@
   --paper: #e8eaf0;
   --red: #c8102e;
   --navy: #141c44;
+  --ink-navy: #0f122e;
   --gold: #f4b73b;
   --pad: clamp(20px, 3.4vw, 56px);
   --portrait: 150svh;
@@ -37,7 +38,7 @@
 .hero { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--red); color: #fff; }
 .heroInner, .contactInner { height: 100%; overflow: hidden; }
 /* The face sits at 48.8% of the photo's width; keep it on --face. */
-.portrait {
+.portrait, .stripes {
   --face: 50vw;
   position: absolute;
   width: var(--portrait);
@@ -47,6 +48,7 @@
   left: calc(var(--face) - var(--portrait) * 0.488);
   top: calc(var(--portrait) * -0.215);
 }
+.stripes { overflow: visible; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .name {
   position: absolute;
@@ -153,7 +155,9 @@
 @media (max-width: 860px) {
   .page { --portrait: min(261vw, 122svh); font-size: 18px; }
   .links a:first-child { display: none; }
-  .portrait { top: calc(var(--portrait) * -0.19); }
+  .portrait, .stripes { top: calc(var(--portrait) * -0.19); }
+  /* Start below the menu, which the stripes would otherwise run behind. */
+  .stripes { clip-path: inset(calc(var(--portrait) * 0.19 + 68px) -100vw 0); }
   .name { left: var(--pad); right: auto; bottom: 132px; text-align: left; font-size: min(21.5vw, 15svh); }
   .name span { display: block; }
   .intro { right: var(--pad); top: auto; bottom: 28px; width: auto; max-width: 32ch; }
