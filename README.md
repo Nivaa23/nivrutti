@@ -21,7 +21,7 @@ npm run build
 |---|---|
 | `src/data/projects.ts` | All project content: text, tags, categories, images |
 | `src/lib/site.ts` | Site URL, name, default description, page metadata helper |
-| `src/app/page.tsx` | Homepage |
+| `src/components/Home.tsx` | Homepage |
 | `src/components/ProjectsArchive.tsx` | `/projects` grid and filters |
 | `src/components/CaseStudy.tsx` | Case study layout used by `/projects/[id]` |
 | `public/assets/images/projects/` | Project images |

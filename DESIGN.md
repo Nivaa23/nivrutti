@@ -8,7 +8,7 @@ portrait, the glass helmet, the liquid reveal, the drifting ground and the scrol
 that closes the hero down to a small picture. Storytelling follows
 sergioaoun.com, and the work grid follows gavalian.com.
 
-Tokens live in `src/app/concept/concept.module.css`. Use the names, not values.
+Tokens live in `src/components/Home.module.css`. Use the names, not values.
 
 ## Color
 

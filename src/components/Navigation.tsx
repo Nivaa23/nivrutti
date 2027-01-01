@@ -2,14 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 
 export default function Navigation() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
   const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const isExpandedRef = useRef(false);
@@ -104,10 +100,6 @@ export default function Navigation() {
     };
   }, []);
 
-  // Helper: build correct href for anchor links
-  const anchorHref = (anchor: string) =>
-    isHome ? anchor : `/${anchor}`;
-
   return (
     <header
       ref={navRef}
@@ -146,18 +138,18 @@ export default function Navigation() {
         >
           <div className="nav-card-label">Explore</div>
           <div className="nav-card-links">
-            <a className="nav-card-link" href={anchorHref("#home")} onClick={closeMenu}>
+            <Link className="nav-card-link" href="/" onClick={closeMenu}>
               <ArrowUpRight size={14} /> Home
-            </a>
-            <a className="nav-card-link" href={anchorHref("#about")} onClick={closeMenu}>
+            </Link>
+            <Link className="nav-card-link" href="/#about" onClick={closeMenu}>
               <ArrowUpRight size={14} /> About
-            </a>
-            <a className="nav-card-link" href={anchorHref("#skills")} onClick={closeMenu}>
-              <ArrowUpRight size={14} /> Skills
-            </a>
-            <a className="nav-card-link" href={anchorHref("#contact")} onClick={closeMenu}>
+            </Link>
+            <Link className="nav-card-link" href="/#work" onClick={closeMenu}>
+              <ArrowUpRight size={14} /> Selected Work
+            </Link>
+            <Link className="nav-card-link" href="/#contact" onClick={closeMenu}>
               <ArrowUpRight size={14} /> Contact
-            </a>
+            </Link>
           </div>
         </div>
 

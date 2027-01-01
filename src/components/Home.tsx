@@ -6,7 +6,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FluidReveal from "@/components/FluidReveal";
-import s from "./concept.module.css";
+import s from "./Home.module.css";
 
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
@@ -59,7 +59,7 @@ const more = [
   { id: "fama-agriculture", name: "FAMA", type: "Farming website", image: "fama-cover.png", color: "#2F6B3A" },
 ];
 
-export default function Concept() {
+export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState<"top" | "hidden" | "shown">("top");
 
