@@ -102,7 +102,12 @@ void main() {
   ghost *= 1. - shown;
   vec3 c = ground * (1. - ghost.a) + ghost.rgb;
   c = c * (1. - me.a) + me.rgb;
-  on *= shown;
+  // The helmet's shadow fades with the liquid instead of being cut by its edge.
+  float hue = max(on.r, max(on.g, on.b)) / max(on.a, .001);
+  float shade = (1. - smoothstep(.55, .9, on.a)) * (1. - smoothstep(.1, .16, hue));
+  float near = smoothstep(.0, .95, wet);
+  near = mix(near * near, (1. - near) * (1. - near), reverse);
+  on *= mix(shown, near, shade);
   c = c * (1. - on.a) + on.rgb;
   color = vec4(c, 1.);
 }`;
