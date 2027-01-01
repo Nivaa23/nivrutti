@@ -43,7 +43,7 @@ shadows, except under the helmet.
 
 ## Imagery and motion
 
-- Portrait: the supplied cut-out, in colour, never covered by text on desktop.
+- Portrait: real photo of the head on a black T-shirt, in colour, no AI retouching of the face, never covered by text on desktop.
 - Helmet: the supplied photo, unaltered. About 1.35 times as wide as the head,
   hair included.
 - `FluidReveal` draws both. The hero opens with the helmet on and it runs off.
