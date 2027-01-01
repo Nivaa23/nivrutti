@@ -197,7 +197,7 @@ export default function CaseStudy({
 
                 {section.layoutType === "single" && section.images && (
                   <div className="cs-mockup glass-panel">
-                    <div style={{ width: "100%", height: "550px", display: "flex", alignItems: "center", justifyContent: "center", background: project.gradient, position: "relative" }}>
+                    <div style={{ width: "100%", height: "550px", display: "flex", alignItems: "center", justifyContent: "center", background: "#fff", position: "relative" }}>
                       <Image
                         src={section.images[0]}
                         alt={`${project.name} Final Mockup`}

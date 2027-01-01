@@ -7,7 +7,7 @@
   --text-primary: #191919;
   --text-secondary: #6B7280;
   --border-color: #EAEAEA;
-  --card-bg: #BDB2FF;
+  --card-bg: #FFFFFF;
   --glass-border: rgba(0, 0, 0, 0.08);
 
   /* Typography - Multipliers for responsiveness */
@@ -1186,7 +1186,7 @@ nav {
   border-radius: 32px;
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-  background: #BDB2FF;
+  background: #FFFFFF;
   aspect-ratio: 16 / 9;
 }
 
@@ -1195,7 +1195,7 @@ nav {
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-  background: #0B0C10;
+  background: #FFFFFF;
   aspect-ratio: 4 / 3;
 }
 
@@ -1207,7 +1207,7 @@ nav {
 }
 
 .final-bento-5.utility-variant .main-img {
-  background: #BDB2FF;
+  background: #FFFFFF;
 }
 
 .final-bento-3 {
@@ -1249,7 +1249,7 @@ nav {
   border-radius: 32px;
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-  background: #BDB2FF;
+  background: #FFFFFF;
   aspect-ratio: 16 / 9;
 }
 
