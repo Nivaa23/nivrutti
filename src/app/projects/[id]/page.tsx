@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/CaseStudy";
 import { getProject, projects } from "@/data/projects";
+import { work } from "@/data/work";
 import { pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
@@ -26,6 +27,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   const project = getProject((await params).id);
   if (!project) notFound();
 
-  const { id, name } = getProject(project.nextProjectId) ?? projects[0];
-  return <CaseStudy project={project} nextProject={{ id, name }} />;
+  const index = work.findIndex((entry) => entry.id === project.id);
+  if (index === -1) notFound();
+  return <CaseStudy project={project} work={work[index]} next={work[(index + 1) % work.length]} />;
 }

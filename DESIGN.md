@@ -45,6 +45,7 @@ shadows, except under the helmet.
 - Toolkit: three cards held like a hand. Hover or the button deals them out; on phones they stack.
 - Footer: the full name on one line across the page.
 - Projects page: big title, filter pills with counts, then a two-column grid. An odd count opens with a full-width project. Filtering glides cards to their new place. Apps show three phone screens, everything else shows one browser screen; nothing sits on top of the work.
+- Case study: the project's own colour carries the page. Order: name and facts over the main screens, problem, why it matters (full-width colour), goals, early screens, finished screens with captions, result, next project. Colours, screens and order live in `src/data/work.ts`, words in `src/data/projects.ts`. Full-length pages scroll inside their frame.
 - Project image: a screen on a solid colour field, name and type underneath. Mock-ups sit on white, never purple.
 
 ## Imagery and motion

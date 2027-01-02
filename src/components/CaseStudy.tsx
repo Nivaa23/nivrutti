@@ -1,317 +1,152 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Link from "next/link";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowLeft, MessageCircle } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Navigation from "@/components/Navigation";
+import Link from "next/link";
+import ContactBand from "@/components/ContactBand";
 import Footer from "@/components/Footer";
-import RichText from "@/components/RichText";
-import type { Project } from "@/data/projects";
+import Navigation from "@/components/Navigation";
+import Screens from "@/components/Screens";
+import type { Project, ProjectSection } from "@/data/projects";
+import type { Screen, Work } from "@/data/work";
+import s from "./CaseStudy.module.css";
 
-export default function CaseStudy({
-  project,
-  nextProject,
-}: {
-  project: Project;
-  nextProject: Pick<Project, "id" | "name">;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
+/** Short goals are set large, "**Term:** text" items become a grid, the rest is a list. */
+function Items({ items }: { items: string[] }) {
+  const terms = items.map((item) => item.match(/^\*\*(.+?):?\*\*\s*(.+)$/));
+  if (terms.every((term) => term !== null)) {
+    return (
+      <dl className={s.terms}>
+        {terms.map((term) => (
+          <div key={term[1]}>
+            <dt>{term[1]}</dt>
+            <dd>{term[2]}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+  return (
+    <ul className={items.every((item) => item.length < 34) ? s.goals : s.points}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
-  useEffect(() => {
-    // Custom Cursor tracking
-    const cursor = cursorRef.current;
-    if (cursor) {
-      const onMouseMove = (e: MouseEvent) => {
-        gsap.to(cursor, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.1,
-          ease: "power2.out",
-        });
-      };
-      document.addEventListener("mousemove", onMouseMove);
+/** Phones stand middle, left, right, so name them as they are seen. */
+function captionFor(screens: Screen[]) {
+  const [middle, left, right] = screens;
+  return (right ? [left, middle, right] : screens).map((screen) => screen.label).join(", ");
+}
 
-      const hoverElements = document.querySelectorAll("a, button, .project-card");
-      hoverElements.forEach((el) => {
-        el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
-        el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
-      });
+function TextSection({ section }: { section: ProjectSection }) {
+  const long = (section.content?.length ?? 0) > 240;
+  return (
+    <section className={`${s.text} ${s.block}`}>
+      <h2>{section.title}</h2>
+      <div>
+        {section.content && <p className={long ? s.leadLong : s.lead}>{section.content}</p>}
+        {section.items && <Items items={section.items} />}
+      </div>
+    </section>
+  );
+}
 
-      return () => {
-        document.removeEventListener("mousemove", onMouseMove);
-      };
-    }
-  }, [project]);
+function Gallery({ work, screens }: { work: Work; screens: Screen[] }) {
+  if (work.device === "phone") {
+    return (
+      <div className={s.shelf} style={{ background: work.color }}>
+        {screens.map((screen) => (
+          <figure key={screen.src}>
+            <div>
+              <Image src={screen.src} alt={`${work.name}: ${screen.label}`} fill sizes="(max-width: 860px) 40vw, 21vw" />
+            </div>
+            <figcaption>{screen.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+  }
+  const odd = screens.length % 2 === 1;
+  return (
+    <div className={s.gallery} data-odd={odd}>
+      {screens.map((screen, i) => (
+        <figure key={screen.src}>
+          <Screens work={work} screens={[screen]} wide={odd && i === 0} describe />
+          <figcaption>{screen.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      // Hero Animations
-      gsap.from(".reveal-up-hero", {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
-
-      // Section animations
-      const scrollSections = document.querySelectorAll(".cs-content-section.reveal-up-sec");
-      scrollSections.forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              toggleActions: "play none none none"
-            },
-          }
-        );
-      });
-    }, containerRef);
-
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-
-    return () => ctx.revert();
-  }, [project]);
+export default function CaseStudy({ project, work, next }: { project: Project; work: Work; next: Work }) {
+  const facts = [
+    ["Role", project.role],
+    ["Type", project.projectType],
+    ["Duration", project.duration],
+    ["Tools", project.tools.join(", ")],
+  ];
 
   return (
-    <div ref={containerRef} style={{ background: "#E4E4E4", minHeight: "100vh" }}>
-      {/* Custom Cursor */}
-      <div ref={cursorRef} className="custom-cursor"></div>
+    <div className={s.page} style={{ "--tone": work.color } as CSSProperties}>
+      <Navigation onDark={work.dark} />
 
-      <Navigation onDark />
-
-      <main style={{ background: "#E4E4E4" }}>
-        {/* Case Study Hero */}
-        <section className="cs-hero" style={{ padding: "180px 0 100px 0" }}>
-          <div className="cs-bg" style={{ background: project.gradient }}></div>
-          <div className="container">
-            <Link href="/projects" className="back-btn reveal-up-hero" style={{ color: "#fff", display: "inline-flex" }}>
-              <ArrowLeft size={16} /> Back to Projects
-            </Link>
-            <h1 className="cs-title reveal-up-hero" style={{ color: "#fff" }}>
-              {project.name}
-            </h1>
-            <p className="cs-tagline reveal-up-hero" style={{ color: "rgba(255,255,255,0.9)" }}>
-              {project.tagline}
-            </p>
-
-            <div className="cs-meta reveal-up-hero">
-              <div className="cs-meta-item">
-                <span className="cs-meta-label">Role</span>
-                <span className="cs-meta-value">{project.role}</span>
-              </div>
-              <div className="cs-meta-item">
-                <span className="cs-meta-label">Type</span>
-                <span className="cs-meta-value">{project.projectType}</span>
-              </div>
-              <div className="cs-meta-item">
-                <span className="cs-meta-label">Duration</span>
-                <span className="cs-meta-value">{project.duration}</span>
-              </div>
-              <div className="cs-meta-item">
-                <span className="cs-meta-label">Tools</span>
-                <span className="cs-meta-value">{project.tools.join(", ")}</span>
-              </div>
+      <main>
+        <header className={s.hero} data-dark={work.dark}>
+          <Link href="/projects" className={s.link}>
+            All Projects
+          </Link>
+          <h1>{work.name}</h1>
+          <div className={s.intro}>
+            <div>
+              <p className={s.tagline}>{project.tagline}</p>
+              {work.liveUrl && (
+                <a href={work.liveUrl} target="_blank" rel="noopener noreferrer" className={s.link}>
+                  Visit the live site
+                </a>
+              )}
             </div>
+            <dl className={s.facts}>
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </section>
+          <Screens work={work} screens={work.cover} wide preload describe className={s.cover} />
+        </header>
 
-        {/* Case Study Sections */}
-        {project.sections.map((section, secIndex) => {
-          if (section.type === "bento") {
-            return (
-              <section key={secIndex} className="cs-content-section container reveal-up-sec">
-                <div className="cs-grid" style={{ gridTemplateColumns: "1fr" }}>
-                  <div>
-                    <h3 style={{ fontSize: "1.75rem", fontWeight: 700, marginBottom: "20px" }}>
-                      {section.title}
-                    </h3>
-                    {section.content && <p className="body" style={{ color: "var(--text-secondary)" }}>{section.content}</p>}
-                  </div>
-                </div>
+        {project.sections.map((section, i) => (
+          <Fragment key={section.title}>
+            <TextSection section={section} />
+            {section.type === "bento" && <Gallery work={work} screens={work.gallery} />}
+            {section.sidebar && (
+              <aside className={s.aside} data-dark={work.dark}>
+                <h2>{section.sidebar.title}</h2>
+                <p>{section.sidebar.text}</p>
+              </aside>
+            )}
+            {i === 1 && work.early.length > 0 && (
+              <figure className={s.early}>
+                <Screens work={work} screens={work.early} wide describe />
+                <figcaption>{captionFor(work.early)}</figcaption>
+              </figure>
+            )}
+          </Fragment>
+        ))}
 
-                {section.layoutType === "bento-5" && section.images && (
-                  <div className={`final-bento-5 ${section.variantClass || ""}`}>
-                    <div className="main-img" style={{ position: "relative" }}>
-                      <Image
-                        src={section.images[0]}
-                        alt={`${project.name} Main Mockup`}
-                        fill
-                        sizes="100vw"
-                        style={{ objectFit: "contain" }}
-                      />
-                    </div>
-                    {section.images.slice(1, 5).map((img, imgIndex) => (
-                      <div key={imgIndex} className="sub-img" style={{ position: "relative" }}>
-                        <Image
-                          src={img}
-                          alt={`${project.name} Sub Image ${imgIndex + 1}`}
-                          fill
-                          sizes="50vw"
-                          style={{ objectFit: "contain" }}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {section.layoutType === "bento-3" && section.images && (
-                  <div className={`final-bento-3 ${section.variantClass || ""}`}>
-                    <div className="main-img" style={{ position: "relative" }}>
-                      <Image
-                        src={section.images[0]}
-                        alt={`${project.name} Main Mockup`}
-                        fill
-                        sizes="100vw"
-                        style={{ objectFit: "cover" }}
-                      />
-                    </div>
-                    {section.images.slice(1, 3).map((img, imgIndex) => (
-                      <div key={imgIndex} className="sub-img" style={{ position: "relative" }}>
-                        <Image
-                          src={img}
-                          alt={`${project.name} Sub Image ${imgIndex + 1}`}
-                          fill
-                          sizes="50vw"
-                          style={{ objectFit: "cover" }}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {section.layoutType === "single" && section.images && (
-                  <div className="cs-mockup glass-panel">
-                    <div style={{ width: "100%", height: "550px", display: "flex", alignItems: "center", justifyContent: "center", background: "#fff", position: "relative" }}>
-                      <Image
-                        src={section.images[0]}
-                        alt={`${project.name} Final Mockup`}
-                        fill
-                        sizes="100vw"
-                        style={{ objectFit: "contain", padding: "40px" }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </section>
-            );
-          }
-
-          // Check if there is a sidebar block for dual-column format
-          if (section.sidebar) {
-            return (
-              <section key={secIndex} className="cs-content-section container reveal-up-sec">
-                <div className="cs-content-grid">
-                  <div className="cs-text-col">
-                    <h3 style={{ fontSize: "1.75rem", fontWeight: 700, marginBottom: "20px" }}>
-                      {section.title}
-                    </h3>
-                    {section.content && (
-                      <p className="body-large" style={{ marginBottom: "24px", color: "var(--text-secondary)" }}>
-                        {section.content}
-                      </p>
-                    )}
-                    {section.items && (
-                      <ul className="skill-list body">
-                        {section.items.map((item, i) => (
-                          <li key={i}><RichText text={item} /></li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                  <div className="cs-sidebar-col">
-                    <div className="impact-card">
-                      <h4>{section.sidebar.title}</h4>
-                      <p className="body" style={{ color: "var(--text-secondary)" }}>{section.sidebar.text}</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            );
-          }
-
-          // Default section layout
-          return (
-            <section key={secIndex} className="cs-content-section container reveal-up-sec">
-              <div className="cs-grid">
-                <div className="cs-sidebar">
-                  <h3>{section.title}</h3>
-                </div>
-                <div className="cs-bodytext">
-                  {section.content && <p style={{ marginBottom: section.items ? "24px" : "0" }}>{section.content}</p>}
-                  {section.items && (
-                    <ul className="cs-list">
-                      {section.items.map((item, i) => (
-                        <li key={i}><RichText text={item} /></li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </section>
-          );
-        })}
-
-        {/* Next Project Nav Banner */}
-        <Link href={`/projects/${nextProject.id}`} className="next-project reveal-up-sec">
-          <div className="container">
-            <h4>Next Project</h4>
-            <h2>{nextProject.name}</h2>
-          </div>
+        <Link href={`/projects/${next.id}`} className={s.next} data-dark={next.dark} style={{ background: next.color }}>
+          <span className={s.nextText}>
+            <span>Next project</span>
+            <strong>{next.name}</strong>
+          </span>
+          <Screens work={next} screens={next.cover} wide className={s.nextScreens} />
         </Link>
 
-        {/* Footer CTA Section */}
-        <section id="contact" style={{
-          background: "#E4E4E4",
-          padding: "120px 0",
-          borderTop: "1px solid rgba(0,0,0,0.07)",
-          textAlign: "center",
-        }}>
-          <div className="container">
-            <div className="reveal-up-sec" style={{
-              background: "rgba(255,255,255,0.55)",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              border: "1px solid rgba(255,255,255,0.8)",
-              borderRadius: "40px",
-              padding: "80px 60px",
-              boxShadow: "0 30px 80px -20px rgba(0,0,0,0.08)",
-              maxWidth: "800px",
-              margin: "0 auto",
-            }}>
-              <h2 style={{ fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 800, color: "#191919", letterSpacing: "-0.02em", marginBottom: "20px" }}>
-                Let&apos;s create something amazing together
-              </h2>
-              <p className="body-large" style={{ color: "#64748b", maxWidth: "480px", margin: "0 auto 40px" }}>
-                I&apos;m currently available for freelance projects and open to discussing new opportunities.
-              </p>
-              <a
-                href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/"
-                className="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
-              >
-                Say Hello <MessageCircle size={18} />
-              </a>
-            </div>
-          </div>
-        </section>
+        <ContactBand />
       </main>
 
       <Footer />

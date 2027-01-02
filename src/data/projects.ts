@@ -1,5 +1,6 @@
 export interface ProjectSection {
   title: string;
+  /** "bento" is where the finished screens from work.ts go. */
   type: 'text' | 'list' | 'bento' | 'vision' | 'audit' | 'features';
   content?: string;
   /** Supports **bold** markers. */
@@ -7,11 +8,7 @@ export interface ProjectSection {
   sidebar?: {
     title: string;
     text: string;
-    style?: Record<string, string>;
   };
-  layoutType?: 'bento-5' | 'bento-3' | 'bento-4' | 'single';
-  variantClass?: string;
-  images?: string[];
 }
 
 export const projectCategories = [
@@ -36,11 +33,8 @@ export interface Project {
   duration: string;
   tools: string[];
   projectType: string;
-  gradient: string;
-  accent: string;
   thumbnail: string;
   sections: ProjectSection[];
-  nextProjectId: string;
 }
 
 export const projects: Project[] = [
@@ -55,10 +49,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "UX Design & Strategy",
-    gradient: "linear-gradient(135deg, rgba(88,38,206,0.8), rgba(28,21,50,0.8))",
-    accent: "#9D74FF",
     thumbnail: "/assets/images/projects/cranial/cover.webp",
-    nextProjectId: "novance-ai",
     sections: [
       {
         title: "The Problem",
@@ -119,15 +110,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final design system was focused on clarity, accessibility, and community interaction. Below is the high-fidelity representation of the core experience.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/cranial/dashboard.webp",
-          "/assets/images/projects/cranial/home.webp",
-          "/assets/images/projects/cranial/community.webp",
-          "/assets/images/projects/cranial/features.webp",
-          "/assets/images/projects/cranial/onboarding.webp"
-        ]
+        content: "The final design system was focused on clarity, accessibility, and community interaction. Below is the high-fidelity representation of the core experience."
       },
       {
         title: "Expected Impact",
@@ -147,10 +130,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Product Design",
-    gradient: "linear-gradient(135deg, rgba(0,183,168,0.8), rgba(4,41,40,0.8))",
-    accent: "#00E5D1",
     thumbnail: "/assets/images/projects/novance/mockup.webp",
-    nextProjectId: "parul-university",
     sections: [
       {
         title: "The Problem",
@@ -174,15 +154,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final dashboard layout optimizes data accessibility, providing simple navigation, real-time insights, and personalized suggestions.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/novance/mockup.webp",
-          "/assets/images/projects/novance/home.webp",
-          "/assets/images/projects/novance/insights.webp",
-          "/assets/images/projects/novance/history.webp",
-          "/assets/images/projects/novance/permission.webp"
-        ]
+        content: "The final dashboard layout optimizes data accessibility, providing simple navigation, real-time insights, and personalized suggestions."
       },
       {
         title: "Expected Impact",
@@ -212,10 +184,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Academic Portal Redesign",
-    gradient: "linear-gradient(135deg, rgba(212,50,60,0.8), rgba(43,9,12,0.8))",
-    accent: "#FF4D5A",
-    thumbnail: "/assets/images/projects/parul-university-white.png",
-    nextProjectId: "fama-agriculture",
+    thumbnail: "/assets/images/projects/parul/attendance.webp",
     sections: [
       {
         title: "Problem Statement",
@@ -263,11 +232,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final layout integrates dynamic widgets, clear typography, and a simplified workflow to reduce student task completion time.",
-        layoutType: "single",
-        images: [
-          "/assets/images/projects/parul-university-white.png"
-        ]
+        content: "The final layout integrates dynamic widgets, clear typography, and a simplified workflow to reduce student task completion time."
       },
       {
         title: "Reflections & Learnings",
@@ -287,10 +252,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Eco-Platform Design",
-    gradient: "linear-gradient(135deg, rgba(46,163,84,0.8), rgba(12,41,20,0.8))",
-    accent: "#4DEB7E",
     thumbnail: "/assets/images/projects/fama/mockup.webp",
-    nextProjectId: "happihosts",
     sections: [
       {
         title: "The Problem",
@@ -319,13 +281,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final design focuses on presenting agricultural initiatives through a structured and engaging digital experience.",
-        layoutType: "bento-3",
-        images: [
-          "/assets/images/projects/fama/mockup.webp",
-          "/assets/images/projects/fama/landing.webp",
-          "/assets/images/projects/fama/about.webp"
-        ]
+        content: "The final design focuses on presenting agricultural initiatives through a structured and engaging digital experience."
       },
       {
         title: "Expected Impact",
@@ -350,10 +306,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "SaaS Application",
-    gradient: "linear-gradient(135deg, rgba(234,131,45,0.8), rgba(53,24,5,0.8))",
-    accent: "#FFAA5A",
     thumbnail: "/assets/images/projects/happihosts/mockup.webp",
-    nextProjectId: "bombay-spices",
     sections: [
       {
         title: "The Problem",
@@ -382,15 +335,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final platform delivers a singular, unified platform that simplified event creation, enabling hosts to manage RSVPs with an elegant UI.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/happihosts/mockup.webp",
-          "/assets/images/projects/happihosts/dash.webp",
-          "/assets/images/projects/happihosts/editor.webp",
-          "/assets/images/projects/happihosts/library.webp",
-          "/assets/images/projects/happihosts/overview.webp"
-        ]
+        content: "The final platform delivers a singular, unified platform that simplified event creation, enabling hosts to manage RSVPs with an elegant UI."
       },
       {
         title: "Expected Impact",
@@ -410,10 +355,7 @@ export const projects: Project[] = [
     duration: "3-4 Weeks",
     tools: ["Figma"],
     projectType: "Internship Project",
-    gradient: "linear-gradient(135deg, rgba(168,64,32,0.8), rgba(50,18,8,0.8))",
-    accent: "#FF7344",
     thumbnail: "/assets/images/projects/bombay/mockup.webp",
-    nextProjectId: "snackstop-erp",
     sections: [
       {
         title: "Problem Statement",
@@ -464,15 +406,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final design focuses on improving customer engagement through a digital loyalty experience.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/bombay/mockup.webp",
-          "/assets/images/projects/bombay/analytics.webp",
-          "/assets/images/projects/bombay/inventory.webp",
-          "/assets/images/projects/bombay/loyalty.webp",
-          "/assets/images/projects/bombay/offers.webp"
-        ]
+        content: "The final design focuses on improving customer engagement through a digital loyalty experience."
       },
       {
         title: "Expected Impact",
@@ -502,10 +436,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Enterprise Dashboard",
-    gradient: "linear-gradient(135deg, rgba(41,105,176,0.8), rgba(9,27,47,0.8))",
-    accent: "#61A5FA",
     thumbnail: "/assets/images/projects/snackstop/mockup.webp",
-    nextProjectId: "hotspot-mobile",
     sections: [
       {
         title: "Problem Statement",
@@ -543,15 +474,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final ERP dashboard interface features clean data widgets, threshold indicator colors, and visual graphs for real-time tracking.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/snackstop/mockup.webp",
-          "/assets/images/projects/snackstop/sales.webp",
-          "/assets/images/projects/snackstop/inventory.webp",
-          "/assets/images/projects/snackstop/customers.webp",
-          "/assets/images/projects/snackstop/stores.webp"
-        ]
+        content: "The final ERP dashboard interface features clean data widgets, threshold indicator colors, and visual graphs for real-time tracking."
       },
       {
         title: "Expected Impact",
@@ -581,10 +504,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Design",
-    gradient: "linear-gradient(135deg, rgba(181,23,158,0.8), rgba(57,5,49,0.8))",
-    accent: "#FF4DF0",
     thumbnail: "/assets/images/projects/hotspot/mockup.webp",
-    nextProjectId: "kotak-redesign",
     sections: [
       {
         title: "The Problem",
@@ -628,15 +548,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final design features a responsive map interface, neon highlights, and custom widgets built to capture the nightlife energy.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/hotspot/mockup.webp",
-          "/assets/images/projects/hotspot/map.webp",
-          "/assets/images/projects/hotspot/friends.webp",
-          "/assets/images/projects/hotspot/activity.webp",
-          "/assets/images/projects/hotspot/entry.webp"
-        ]
+        content: "The final design features a responsive map interface, neon highlights, and custom widgets built to capture the nightlife energy."
       },
       {
         title: "Expected Impact",
@@ -661,10 +573,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Redesign",
-    gradient: "linear-gradient(135deg, rgba(204,0,0,0.8), rgba(60,4,4,0.8))",
-    accent: "#FF4D4D",
     thumbnail: "/assets/images/projects/kotak/mockup.webp",
-    nextProjectId: "utility-pay",
     sections: [
       {
         title: "Problem Statement",
@@ -712,15 +621,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final application interface balances security requirements with frictionless UI, making everyday banking tasks feel immediate.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/kotak/mockup.webp",
-          "/assets/images/projects/kotak/register.webp",
-          "/assets/images/projects/kotak/contact.webp",
-          "/assets/images/projects/kotak/language.webp",
-          "/assets/images/projects/kotak/settings.webp"
-        ]
+        content: "The final application interface balances security requirements with frictionless UI, making everyday banking tasks feel immediate."
       },
       {
         title: "Reflections & Learnings",
@@ -740,10 +641,7 @@ export const projects: Project[] = [
     duration: "2-3 Months",
     tools: ["Figma"],
     projectType: "Mobile Application",
-    gradient: "linear-gradient(135deg, rgba(15,163,180,0.8), rgba(4,45,50,0.8))",
-    accent: "#38EDFC",
     thumbnail: "/assets/images/projects/utility/mockup.webp",
-    nextProjectId: "punccrt",
     sections: [
       {
         title: "Problem Statement",
@@ -788,15 +686,7 @@ export const projects: Project[] = [
       {
         title: "Final Design",
         type: "bento",
-        content: "The final app features a clean, blue-green gradient, clear alerts, and an analytical dashboard for financial planning.",
-        layoutType: "bento-5",
-        images: [
-          "/assets/images/projects/utility/mockup.webp",
-          "/assets/images/projects/utility/bills.webp",
-          "/assets/images/projects/utility/payments.webp",
-          "/assets/images/projects/utility/add.webp",
-          "/assets/images/projects/utility/signup.webp"
-        ]
+        content: "The final app features a clean, blue-green gradient, clear alerts, and an analytical dashboard for financial planning."
       },
       {
         title: "Reflections & Learnings",
@@ -816,10 +706,7 @@ export const projects: Project[] = [
     duration: "2-3 Weeks",
     tools: ["Figma"],
     projectType: "Academic Website",
-    gradient: "linear-gradient(135deg, rgba(88,38,206,0.8), rgba(28,21,50,0.8))",
-    accent: "#9D74FF",
     thumbnail: "/assets/images/projects/punccrt/mockup.webp",
-    nextProjectId: "cranial-space",
     sections: [
       {
         title: "Problem Statement",
@@ -866,14 +753,7 @@ export const projects: Project[] = [
       {
         title: "Final Design & Outcome",
         type: "bento",
-        content: "The final website provides a structured and user-friendly platform. The homepage introduces the conference and highlights key dates and themes. Dedicated sections provide detailed information about speakers, schedules and submission guidelines. By organizing content clearly, the website makes it easier for researchers, clinicians and participants to engage with the conference.",
-        layoutType: "bento-3",
-        variantClass: "punccrt-variant",
-        images: [
-          "/assets/images/projects/punccrt/mockup.webp",
-          "/assets/images/projects/punccrt/theme.webp",
-          "/assets/images/projects/punccrt/overview.webp"
-        ]
+        content: "The final website provides a structured and user-friendly platform. The homepage introduces the conference and highlights key dates and themes. Dedicated sections provide detailed information about speakers, schedules and submission guidelines. By organizing content clearly, the website makes it easier for researchers, clinicians and participants to engage with the conference."
       },
       {
         title: "Reflections & Learnings",

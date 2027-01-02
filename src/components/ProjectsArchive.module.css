@@ -1,16 +1,14 @@
 .page {
   --ink: #10131f;
   --paper: #f2f4f7;
-  --red: #dd0a2c;
   --pad: clamp(20px, 3vw, 52px);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family: var(--font-geist), sans-serif;
   font-size: 19px;
   line-height: 1.45;
   color: var(--ink);
   background: var(--paper);
 }
-.page h1, .page h2 { font-weight: 600; letter-spacing: -0.05em; text-wrap: balance; }
+.page h1 { font-weight: 600; letter-spacing: -0.05em; text-wrap: balance; }
 .page a:focus-visible, .filters button:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 
 /* Head */
@@ -52,69 +50,17 @@
   padding: 0 var(--pad);
 }
 .card { display: block; }
-.field { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; }
 .grid[data-odd="true"] .card:first-child { grid-column: 1 / -1; }
-.grid[data-odd="true"] .card:first-child .field { aspect-ratio: 16 / 8; }
-.screen { position: absolute; overflow: hidden; background: #fff; transition: transform 0.7s var(--ease); }
-.screen img { object-fit: cover; object-position: top left; }
-
-.browser .screen { inset: 10% 7% -4%; border-radius: 10px 10px 0 0; }
-.card:hover .browser .screen, .card:focus-visible .browser .screen { transform: translateY(-5%); }
-
-/* Three phones: the main one in front, the others start lower and rise on hover. */
-.phones .screen {
-  left: 50%;
-  top: 11%;
-  width: 27%;
-  aspect-ratio: 390 / 844;
-  border-radius: 9% / 4.2%;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
-  transform: translateX(-50%);
-}
-.phones .screen:nth-child(2) { transform: translate(-158%, 21%); }
-.phones .screen:nth-child(3) { transform: translate(58%, 21%); }
-.card:hover .phones .screen:nth-child(2), .card:focus-visible .phones .screen:nth-child(2) { transform: translate(-158%, 6%); }
-.card:hover .phones .screen:nth-child(3), .card:focus-visible .phones .screen:nth-child(3) { transform: translate(58%, 6%); }
-.grid[data-odd="true"] .card:first-child .phones .screen { width: 21%; }
 
 .caption { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding-top: 16px; }
 .caption strong { font-size: clamp(22px, 1.75vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
 .caption > span { align-self: end; }
 .caption .line { grid-column: 1 / -1; max-width: 52ch; color: #4b5263; }
 
-/* Contact */
-.page .contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 32px clamp(24px, 5vw, 96px);
-  padding: clamp(110px, 13vw, 220px) var(--pad) clamp(90px, 9vw, 150px);
-}
-.page .contact h2 { max-width: 13ch; font-size: clamp(44px, 6.6vw, 124px); line-height: 0.95; }
-.contact p { max-width: 36ch; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; font-weight: 600; }
-.actions a:not(.button) { padding: 10px 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.page .button { padding: 14px 28px; border-radius: 6px; background: var(--red); color: #fff; transition: background-color 0.2s; }
-.page .button:hover { background: #b50522; }
-.page .button:focus-visible { outline-color: var(--red); }
-
-/* Screens settle up into their colour as the card scrolls in. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .screen > img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-  }
-}
-@keyframes settle { from { translate: 0 9%; } }
-
 @media (max-width: 860px) {
   .page { font-size: 18px; }
-  .head, .page .contact { grid-template-columns: minmax(0, 1fr); }
+  .head { grid-template-columns: minmax(0, 1fr); }
   .page .head h1 { font-size: min(17vw, 120px); }
   .filters { flex-wrap: nowrap; margin: 0 calc(var(--pad) * -1); padding: 6px var(--pad); overflow-x: auto; scrollbar-width: none; }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid[data-odd="true"] .card:first-child .field { aspect-ratio: 16 / 10; }
-  .grid[data-odd="true"] .card:first-child .phones .screen { width: 27%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .screen { transition: none; }
 }

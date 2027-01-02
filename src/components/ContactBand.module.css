@@ -1,0 +1,25 @@
+.contact.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px clamp(24px, 5vw, 96px);
+  padding: clamp(110px, 13vw, 220px) clamp(20px, 3vw, 52px) clamp(90px, 9vw, 150px);
+}
+.band h2 {
+  max-width: 13ch;
+  font-size: clamp(44px, 6.6vw, 124px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.band p { max-width: 36ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; font-weight: 600; }
+.actions a:not(.button) { padding: 10px 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.band .button { padding: 14px 28px; border-radius: 6px; background: #dd0a2c; color: #fff; transition: background-color 0.2s; }
+.band .button:hover { background: #b50522; }
+.actions a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.band .button:focus-visible { outline-color: #dd0a2c; }
+@media (max-width: 860px) {
+  .contact.band { grid-template-columns: minmax(0, 1fr); }
+}

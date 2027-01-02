@@ -1,0 +1,47 @@
+.field { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; }
+.wide { aspect-ratio: 16 / 8; }
+.screen {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.screen img { object-fit: cover; object-position: top left; }
+
+.browser .screen { inset: 10% 7% -4%; border-radius: 10px 10px 0 0; }
+a:hover > .browser .screen, a:focus-visible > .browser .screen { transform: translateY(-5%); }
+
+/* Three phones: the main one in front, the others start lower and rise on hover. */
+.phones .screen {
+  left: 50%;
+  top: 11%;
+  width: 27%;
+  aspect-ratio: 390 / 844;
+  border-radius: 9% / 4.2%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+  transform: translateX(-50%);
+}
+.phones .screen:nth-child(2) { transform: translate(-158%, 21%); }
+.phones .screen:nth-child(3) { transform: translate(58%, 21%); }
+a:hover > .phones .screen:nth-child(2), a:focus-visible > .phones .screen:nth-child(2) { transform: translate(-158%, 6%); }
+a:hover > .phones .screen:nth-child(3), a:focus-visible > .phones .screen:nth-child(3) { transform: translate(58%, 6%); }
+.wide.phones .screen { width: 21%; }
+
+/* Screens settle up into their colour as they scroll in. Full pages scroll in their frame. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .screen > img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .screen[data-long] > img { animation-name: read; animation-timeline: --frame; animation-range: entry 70% exit 30%; }
+    .field { view-timeline: --frame; }
+  }
+}
+@keyframes settle { from { translate: 0 9%; } }
+@keyframes read { from { object-position: 0 0; } to { object-position: 0 100%; } }
+
+@media (max-width: 860px) {
+  .wide { aspect-ratio: 16 / 10; }
+  .wide.phones .screen { width: 27%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen { transition: none; }
+}
