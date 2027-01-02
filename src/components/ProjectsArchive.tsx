@@ -1,324 +1,214 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import { useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
-import { ArrowLeft, MessageCircle, ArrowUpRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Navigation from "@/components/Navigation";
+import Link from "next/link";
 import Footer from "@/components/Footer";
-import { projects, projectCategories } from "@/data/projects";
+import Navigation from "@/components/Navigation";
+import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
+import { profile } from "@/lib/profile";
+import s from "./ProjectsArchive.module.css";
 
-const categories = [{ id: "all", label: "All" }, ...projectCategories];
+const WORK = "/assets/images/projects";
+const HD = "/assets/images/concept";
+
+interface Card {
+  id: string;
+  name: string;
+  line: string;
+  type: string;
+  color: string;
+  /** One browser screen, or three phone screens with the main one first. */
+  screens: string[];
+}
+
+/** In the order they are shown. The colours match the homepage. */
+const cards: Card[] = [
+  {
+    id: "cranial-space",
+    name: "Cranial Space",
+    line: "Structured feedback and design challenges for UI/UX designers.",
+    type: "Web platform",
+    color: "#a9d0ff",
+    screens: [`${WORK}/cranial/dashboard.webp`],
+  },
+  {
+    id: "hotspot-mobile",
+    name: "HotSpot",
+    line: "Shows how busy a bar is before you get there.",
+    type: "Mobile app",
+    color: "#10131f",
+    screens: [`${HD}/hotspot.webp`, `${WORK}/hotspot/friends.webp`, `${WORK}/hotspot/activity.webp`],
+  },
+  {
+    id: "happihosts",
+    name: "Happihosts",
+    line: "Create invitations, send them and track every RSVP.",
+    type: "Web app",
+    color: "#e9b9a6",
+    screens: [`${WORK}/happihosts/library.webp`],
+  },
+  {
+    id: "fama-agriculture",
+    name: "FAMA",
+    line: "Connects communities with sustainable farming.",
+    type: "Website",
+    color: "#2f6b3a",
+    screens: [`${WORK}/fama/hero.webp`],
+  },
+  {
+    id: "novance-ai",
+    name: "Novance AI",
+    line: "Credit score and spending, explained in plain terms.",
+    type: "Mobile app",
+    color: "#bfead3",
+    screens: [`${HD}/novance.webp`, `${WORK}/novance/insights.webp`, `${WORK}/novance/history.webp`],
+  },
+  {
+    id: "bombay-spices",
+    name: "Bombay Spices",
+    line: "Rewards, promotions and customer behaviour in one place.",
+    type: "Dashboard",
+    color: "#ff8a4c",
+    screens: [`${WORK}/bombay/analytics.webp`],
+  },
+  {
+    id: "kotak-redesign",
+    name: "Kotak Mahindra Bank",
+    line: "A clearer, simpler redesign of the mobile banking app.",
+    type: "App redesign",
+    color: "#0b3a78",
+    screens: [`${WORK}/kotak/login.webp`, `${WORK}/kotak/home.webp`, `${WORK}/kotak/settings.webp`],
+  },
+  {
+    id: "utility-pay",
+    name: "Utility Pay",
+    line: "Track and pay every household bill from one app.",
+    type: "Mobile app",
+    color: "#ffc93c",
+    screens: [`${WORK}/utility/home.webp`, `${WORK}/utility/bills.webp`, `${WORK}/utility/payments.webp`],
+  },
+  {
+    id: "snackstop-erp",
+    name: "SnackStop",
+    line: "Sales, stock and performance across every store.",
+    type: "Dashboard",
+    color: "#8fbbff",
+    screens: [`${WORK}/snackstop/sales.webp`],
+  },
+  {
+    id: "parul-university",
+    name: "Parul University",
+    line: "A student portal that is easier to read and get around.",
+    type: "Portal redesign",
+    color: "#f2b8c0",
+    screens: [`${WORK}/parul/attendance.webp`],
+  },
+  {
+    id: "punccrt",
+    name: "PUNCCRT 2025",
+    line: "The official site for a national cancer research conference.",
+    type: "Website",
+    color: "#2f5fe0",
+    screens: [`${WORK}/punccrt/overview.webp`],
+  },
+];
+
+type Filter = "all" | ProjectCategory;
+
+const inFilter = (id: string, filter: Filter) =>
+  filter === "all" || projects.some((p) => p.id === id && p.categories.includes(filter));
+
+const filters = [{ id: "all" as Filter, label: "All" }, ...projectCategories].map((f) => ({
+  ...f,
+  count: cards.filter((c) => inFilter(c.id, f.id)).length,
+}));
 
 export default function ProjectsArchive() {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const gridRef = useRef<HTMLDivElement>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const shown = cards.filter((c) => inFilter(c.id, filter));
 
-  // Filter projects based on active state
-  const filteredProjects = projects.filter((project) => {
-    if (activeFilter === "all") return true;
-    return project.categories.some((category) => category === activeFilter);
-  });
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Initial load animations
-    gsap.from(".reveal-up", {
-      y: 40,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.1,
-      ease: "power3.out",
-    });
-
-    ScrollTrigger.refresh();
-  }, []);
-
-  // Animate filtering transitions
-  const handleFilterClick = (filterId: string) => {
-    if (filterId === activeFilter) return;
-
-    const cards = gridRef.current?.querySelectorAll(".project-card");
-    if (!cards || cards.length === 0) {
-      setActiveFilter(filterId);
+  const choose = (next: Filter) => {
+    if (next === filter) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !document.startViewTransition) {
+      setFilter(next);
       return;
     }
-
-    // Fade out
-    gsap.to(cards, {
-      opacity: 0,
-      y: 20,
-      duration: 0.3,
-      ease: "power2.inOut",
-      onComplete: () => {
-        // Change state
-        setActiveFilter(filterId);
-
-        // NextJS renders new list. Wait a tick to animate fade-in
-        setTimeout(() => {
-          const newCards = gridRef.current?.querySelectorAll(".project-card");
-          if (newCards) {
-            gsap.fromTo(
-              newCards,
-              { opacity: 0, y: 30, scale: 0.95 },
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.6,
-                stagger: 0.08,
-                ease: "back.out(1.5)",
-                clearProps: "opacity, y, scale",
-              }
-            );
-          }
-          ScrollTrigger.refresh();
-        }, 50);
-      },
-    });
-  };
-
-  // Determine Bento Span Class dynamically to ensure layout integrity
-  const getBentoClass = (index: number, count: number) => {
-    if (count === 1) return "p-bento-span-12";
-    if (count === 2) return index === 0 ? "p-bento-span-8" : "p-bento-span-4";
-    if (count === 3) return index === 0 ? "bento-3-featured" : "bento-3-small";
-    if (count === 4) {
-      const spans = ["p-bento-span-8", "p-bento-span-4", "p-bento-span-4", "p-bento-span-8"];
-      return spans[index];
-    }
-    if (count === 5) {
-      const spans = ["p-bento-span-8", "p-bento-span-4", "p-bento-span-4", "p-bento-span-4", "p-bento-span-4"];
-      return spans[index];
-    }
-    if (count === 6) {
-      const spans = ["p-bento-span-8", "p-bento-span-4", "p-bento-span-4", "p-bento-span-8", "p-bento-span-6", "p-bento-span-6"];
-      return spans[index];
-    }
-    if (count === 7) {
-      const spans = [
-        "p-bento-span-8", "p-bento-span-4",
-        "p-bento-span-4", "p-bento-span-8",
-        "p-bento-span-4", "p-bento-span-4", "p-bento-span-4"
-      ];
-      return spans[index];
-    }
-    if (count === 8) {
-      const spans = [
-        "p-bento-span-8", "p-bento-span-4",
-        "p-bento-span-4", "p-bento-span-8",
-        "p-bento-span-6", "p-bento-span-6",
-        "p-bento-span-8", "p-bento-span-4"
-      ];
-      return spans[index];
-    }
-    if (count === 9) {
-      const spans = [
-        "p-bento-span-8", "p-bento-span-4",
-        "p-bento-span-4", "p-bento-span-8",
-        "p-bento-span-6", "p-bento-span-6",
-        "p-bento-span-4", "p-bento-span-4", "p-bento-span-4"
-      ];
-      return spans[index];
-    }
-    if (count === 10) {
-      const spans = [
-        "p-bento-span-8", "p-bento-span-4",
-        "p-bento-span-4", "p-bento-span-8",
-        "p-bento-span-6", "p-bento-span-6",
-        "p-bento-span-4", "p-bento-span-4", "p-bento-span-4",
-        "p-bento-span-12"
-      ];
-      return spans[index];
-    }
-
-    const defaultSpans = [
-      "p-bento-span-8",  // Bombay Spices (default index 0)
-      "p-bento-span-4",  // Cranial Space (default index 1)
-      "p-bento-span-4",  // FAMA (default index 2)
-      "p-bento-span-8",  // Happihosts (default index 3)
-      "p-bento-span-6",  // HotSpot Mobile (default index 4)
-      "p-bento-span-6",  // Kotak Redesign (default index 5)
-      "p-bento-span-4",  // Novance AI (default index 6)
-      "p-bento-span-4",  // Parul University (default index 7)
-      "p-bento-span-4",  // PUNCCRT (default index 8)
-      "p-bento-span-8",  // Snack Stop (default index 9)
-      "p-bento-span-4"   // Utility Pay (default index 10)
-    ];
-
-    return defaultSpans[index % defaultSpans.length];
+    // Cards that stay glide to their new place instead of blinking out and in.
+    document.startViewTransition(() => flushSync(() => setFilter(next)));
   };
 
   return (
-    <div style={{ background: "#E4E4E4", minHeight: "100vh" }}>
+    <div className={s.page}>
       <Navigation />
 
-      {/* Page Hero Header */}
-      <section style={{
-        background: "#E4E4E4",
-        paddingTop: "160px",
-        paddingBottom: "80px",
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        {/* Subtle grid texture */}
-        <div style={{
-          position: "absolute", inset: 0, opacity: 0.025,
-          backgroundImage: "linear-gradient(#191919 1px, transparent 1px), linear-gradient(90deg, #191919 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-          pointerEvents: "none",
-        }} />
-
-        <div className="container reveal-up" style={{ position: "relative", zIndex: 2 }}>
-          <Link href="/" className="back-btn" style={{ justifyContent: "center", marginBottom: "32px" }}>
-            <ArrowLeft size={16} /> Back to Portfolio
-          </Link>
-
-          {/* Label */}
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "8px",
-            padding: "6px 16px", borderRadius: "9999px",
-            background: "rgba(255,255,255,0.7)", border: "1px solid rgba(0,0,0,0.08)",
-            color: "#475569", fontSize: "13px", fontWeight: 500,
-            marginBottom: "24px", backdropFilter: "blur(8px)",
-          }}>
-            ✦ Innovation Archive
-          </div>
-
-          <h1 style={{
-            fontSize: "clamp(48px, 7vw, 80px)", fontWeight: 800,
-            color: "#191919", letterSpacing: "-0.03em", lineHeight: 1.08,
-            marginBottom: "24px",
-          }}>
-            All Projects
-          </h1>
-
-          <p style={{
-            fontSize: "18px", color: "#64748b", maxWidth: "560px",
-            margin: "0 auto 48px", lineHeight: 1.7,
-          }}>
-            A curated archive spanning product design, user research and experimental interfaces.
-          </p>
-
-          {/* Filter Pills */}
-          <div className="filter-container">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => handleFilterClick(cat.id)}
-                className={`filter-pill ${activeFilter === cat.id ? "active" : ""}`}
-              >
-                {cat.label}
+      <main>
+        <header className={s.head}>
+          <h1>All Projects</h1>
+          <p>Apps, dashboards and websites I’ve designed, from first research to finished screens.</p>
+          <div className={s.filters} role="group" aria-label="Filter projects">
+            {filters.map((f) => (
+              <button key={f.id} type="button" aria-pressed={f.id === filter} onClick={() => choose(f.id)}>
+                {f.label} <span>{f.count}</span>
               </button>
             ))}
           </div>
+          <p className={s.status} role="status">
+            {`Showing ${shown.length} projects`}
+          </p>
+        </header>
+
+        {/* An odd number of projects opens with a full-width one, so no row is left half empty. */}
+        <div className={s.grid} data-odd={shown.length % 2 === 1}>
+          {shown.map((card, i) => {
+            const phones = card.screens.length > 1;
+            return (
+              <Link
+                key={card.id}
+                href={`/projects/${card.id}`}
+                className={s.card}
+                style={{ viewTransitionName: `project-${card.id}` } as CSSProperties}
+              >
+                <span className={`${s.field} ${phones ? s.phones : s.browser}`} style={{ background: card.color }}>
+                  {card.screens.map((src, n) => (
+                    <span key={src} className={s.screen}>
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        preload={i === 0 && n === 0}
+                        sizes={phones ? "(max-width: 860px) 32vw, 20vw" : "(max-width: 860px) 90vw, 82vw"}
+                      />
+                    </span>
+                  ))}
+                </span>
+                <span className={s.caption}>
+                  <strong>{card.name}</strong>
+                  <span>{card.type}</span>
+                  <span className={s.line}>{card.line}</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
-      </section>
 
-      {/* Projects Bento Grid */}
-      <section style={{ background: "#E4E4E4", paddingBottom: "120px" }}>
-        <div className="container">
-          <div ref={gridRef} className="all-projects-grid reveal-up">
-            {filteredProjects.map((project, index) => {
-              const spanClass = getBentoClass(index, filteredProjects.length);
-
-              return (
-                <Link
-                  key={project.id}
-                  href={`/projects/${project.id}`}
-                  className={`project-card ${spanClass}`}
-                >
-                  <Image
-                    src={project.thumbnail}
-                    alt={project.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="project-card-image"
-                  />
-                  <div className="project-card-info">
-                    <h3>{project.name}</h3>
-                    <p className="caption">
-                      {project.caption}
-                    </p>
-                    <div className="project-type-pills">
-                      {project.tags.slice(0, 2).map((tag, tagIndex) => (
-                        <span key={tagIndex} className="type-pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="card-arrow">
-                      <ArrowUpRight size={16} />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact CTA */}
-      <section id="contact" style={{
-        background: "#E4E4E4",
-        padding: "120px 0",
-        borderTop: "1px solid rgba(0,0,0,0.07)",
-        textAlign: "center",
-      }}>
-        <div className="container">
-          <div className="reveal-up" style={{
-            background: "rgba(255,255,255,0.55)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            border: "1px solid rgba(255,255,255,0.8)",
-            borderRadius: "40px",
-            padding: "80px 60px",
-            boxShadow: "0 30px 80px -20px rgba(0,0,0,0.08)",
-            maxWidth: "800px",
-            margin: "0 auto",
-          }}>
-            {/* Label */}
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "8px",
-              padding: "6px 16px", borderRadius: "9999px",
-              background: "rgba(71,70,229,0.08)", border: "1px solid rgba(71,70,229,0.18)",
-              color: "#4746E5", fontSize: "13px", fontWeight: 600,
-              marginBottom: "28px", letterSpacing: "0.08em", textTransform: "uppercase",
-            }}>
-              ✦ Let&apos;s Collaborate
+        <section id="contact" className={s.contact}>
+          <h2>Let’s create something amazing together</h2>
+          <div>
+            <p>I’m currently available for freelance projects and open to discussing new opportunities.</p>
+            <div className={s.actions}>
+              <a href={`mailto:${profile.email}`} className={s.button}>
+                Say hello
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
             </div>
-
-            <h2 style={{
-              fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 800,
-              color: "#191919", letterSpacing: "-0.02em", lineHeight: 1.15,
-              marginBottom: "20px",
-            }}>
-              Let&apos;s create something amazing together
-            </h2>
-
-            <p style={{
-              fontSize: "18px", color: "#64748b", lineHeight: 1.7,
-              marginBottom: "40px", maxWidth: "500px", margin: "0 auto 40px",
-            }}>
-              I&apos;m currently available for freelance projects and open to discussing new opportunities.
-            </p>
-
-            <a
-              href="https://www.linkedin.com/in/nivrutti-dandekar-71638768/"
-              className="btn btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
-            >
-              Say Hello <MessageCircle size={18} />
-            </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>
