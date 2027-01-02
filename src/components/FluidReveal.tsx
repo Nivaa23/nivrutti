@@ -18,10 +18,6 @@ interface Props {
 // Where the helmet sits in the portrait image, as fractions of its size.
 const HELMET = { x: 0.487, y: 0.29, w: 0.176, h: 0.17 };
 
-// How far the head turns and tilts, in radians.
-const MAX_TURN = 0.3;
-const MAX_TILT = 0.17;
-
 const VERTEX = `#version 300 es
 in vec2 at;
 out vec2 uv;
@@ -67,7 +63,7 @@ precision highp float;
 in vec2 uv;
 out vec4 color;
 uniform sampler2D wetness, portrait, helmet, mesh;
-uniform vec2 size, pointer, shift, turn, gaze;
+uniform vec2 size, pointer, shift;
 uniform vec4 box;
 uniform float time, reverse;
 ${NOISE}
@@ -76,51 +72,6 @@ vec4 layer(sampler2D image, vec2 p) {
   vec2 inside = step(vec2(0.), at) * step(at, vec2(1.));
   // The bias keeps the full-size image in use when it is drawn slightly smaller.
   return texture(image, at, -.7) * inside.x * inside.y;
-}
-// The head turns in 3D. The photo is laid over a simple head shape, and each
-// pixel looks up where its point sat before the turn. Sizes are in pixels of
-// the full portrait, 3258 x 3720. Facing forward, nothing moves.
-const vec2 FULL = vec2(3258., 3720.);
-float bump(vec2 p, vec2 at, vec2 wide) { p = (p - at) / wide; return exp(-.5 * dot(p, p)); }
-float faceDepth(vec2 p) {
-  float v = (p.y - 1120.) / 590.;
-  float wide = mix(440., 330., smoothstep(.15, .9, v));
-  float u = clamp((p.x - 1568.) / wide, -1., 1.);
-  float high = clamp((1060. - p.y) / 540., 0., 1.);
-  float z = 400. * (1. - u * u) * (1. - high * high);
-  z += 95. * bump(p, vec2(1562., 1215.), vec2(62., 62.)) + 45. * bump(p, vec2(1562., 1110.), vec2(45., 90.));
-  return z - 22. * (bump(p, vec2(1419., 1090.), vec2(75., 45.)) + bump(p, vec2(1709., 1088.), vec2(75., 45.)));
-}
-float helmetDepth(vec2 p) {
-  float u = clamp((p.x - 1587.) / 575., -1., 1.);
-  float high = clamp((1120. - p.y) / 680., 0., 1.);
-  return 520. * (1. - u * u) * (1. - high * high);
-}
-vec2 turned(float z, vec2 p) {
-  vec2 c = p - vec2(1570., 1330.);
-  // The neck is the hinge: it sits below and behind the face.
-  return vec2(sin(turn.x) * (z + 70.) - sin(turn.x) * .05 * c.y, sin(turn.y) * (z * .8 + 30.));
-}
-vec2 faceSource(vec2 p) {
-  vec2 q = p;
-  if (abs(p.x - 1580.) > 680. || abs(p.y - 1180.) > 760.) return p;
-  for (int i = 0; i < 6; i++) {
-    // The shirt stays still, and the neck eases between it and the jaw.
-    float hold = 1. - smoothstep(1560., 1830., q.y);
-    q = p - turned(faceDepth(q), q) * hold;
-  }
-  // The eyes get there before the head does.
-  for (int side = 0; side < 2; side++) {
-    vec2 e = (q - (side == 0 ? vec2(1419., 1091.) : vec2(1709., 1089.))) / vec2(56., 27.);
-    q -= gaze * vec2(15., 5.) * (1. - smoothstep(.25, 1., length(e)));
-  }
-  return q;
-}
-vec2 helmetSource(vec2 p) {
-  vec2 q = p;
-  if (abs(p.x - 1587.) > 900. || abs(p.y - 1080.) > 950.) return p - turned(0., p);
-  for (int i = 0; i < 6; i++) q = p - turned(helmetDepth(q), q);
-  return q;
 }
 // Wind tunnel: streaks of air that part around the helmet, seen or not.
 float wind(vec2 p, float lanes, float weight, float seed) {
@@ -152,10 +103,7 @@ void main() {
   float air = wind(bent * size.y, 11., .8, 0.) * .55 + wind(bent * size.y, 4.2, 2.3, 40.) * .5;
   ground = mix(ground, vec3(.64, .70, .80), min(air, 1.));
 
-  vec2 at = (s - box.xy) / box.zw * FULL;
-  vec2 face = box.xy + faceSource(at) / FULL * box.zw;
-  vec2 shell = box.xy + helmetSource(at) / FULL * box.zw;
-  vec4 me = layer(portrait, face), on = layer(helmet, shell), wire = layer(mesh, shell);
+  vec4 me = layer(portrait, s), on = layer(helmet, s), wire = layer(mesh, s);
 
   float wet = texture(wetness, uv).r;
   float ripple = noise(q * 5.5 + vec2(time * .12, -time * .09)) + .5 * noise(q * 11. + time * .1);
@@ -209,9 +157,8 @@ function program(gl: WebGL2RenderingContext, fragment: string) {
 
 /**
  * The portrait in a stream of air, with a scan of the helmet around it. The
- * helmet itself appears as liquid wherever the pointer goes, and the head turns to
- * look at it. It plays by itself until someone moves, so touch visitors see it
- * too. With motion switched off, or without WebGL, it stays still.
+ * helmet itself appears as liquid wherever the pointer goes. It plays by itself until someone moves, so touch
+ * visitors see it too. With motion switched off, or without WebGL, it stays still.
  */
 export default function FluidReveal({ children, className, portrait, helmet, mesh, reverse = false }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -240,9 +187,6 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
     const target = { x: 0, y: 0 };
     const spot = { x: 0, y: 0 };
     const shift = { x: 0, y: 0 };
-    const look = { x: 0, y: 0 };
-    const turn = { x: 0, y: 0 };
-    const gaze = { x: 0, y: 0 };
 
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -286,16 +230,11 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
         gl.clearColor(0, 0, 0, 1);
         gl.clear(gl.COLOR_BUFFER_BIT);
       }
-      rest();
-      run();
-    };
-
-    // Facing forward, with the helmet partly on.
-    const rest = () => {
       const m = middle();
       Object.assign(target, { x: m.x + rect.w * 0.08, y: m.y });
       Object.assign(spot, target);
-      for (const point of [shift, look, turn, gaze]) Object.assign(point, { x: 0, y: 0 });
+      Object.assign(shift, { x: 0, y: 0 });
+      run();
     };
 
     const draw = (now: number) => {
@@ -320,15 +259,6 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
       const pull = idle || still ? 0 : 0.014;
       shift.x += ((target.x - width / 2) * pull - shift.x) * lean;
       shift.y += ((target.y - height / 2) * pull - shift.y) * lean;
-
-      // The eyes lead, and the head follows. Left alone, it looks around slowly.
-      const aim = idle ? { x: Math.sin(time * 0.55) * 0.45, y: Math.sin(time * 0.37) * 0.25 } : look;
-      const quick = 1 - Math.exp(-dt * 16);
-      const slow = 1 - Math.exp(-dt * 5.5);
-      turn.x += (aim.x - turn.x) * slow;
-      turn.y += (aim.y - turn.y) * slow;
-      gaze.x += (aim.x - gaze.x) * quick;
-      gaze.y += (aim.y - gaze.y) * quick;
 
       const [next, before] = pair;
       pair.reverse();
@@ -363,8 +293,6 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
       gl.uniform2f(scene.at("size"), width, height);
       gl.uniform2f(scene.at("pointer"), spot.x, spot.y);
       gl.uniform2f(scene.at("shift"), shift.x, shift.y);
-      gl.uniform2f(scene.at("turn"), turn.x * MAX_TURN, turn.y * MAX_TILT);
-      gl.uniform2f(scene.at("gaze"), gaze.x, gaze.y);
       gl.uniform4f(scene.at("box"), rect.x, rect.y, rect.w, rect.h);
       gl.uniform1f(scene.at("time"), time + 12);
       gl.uniform1f(scene.at("reverse"), reverse ? 1 : 0);
@@ -385,14 +313,11 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
     };
 
     const move = (e: PointerEvent) => {
-      if (!visible || still) return;
+      if (still) return;
       const r = box.getBoundingClientRect();
       const zoom = r.width / width || 1;
       target.x = (e.clientX - r.left) / zoom;
       target.y = (e.clientY - r.top) / zoom;
-      const m = middle();
-      look.x = Math.tanh(((target.x - m.x) / (width / 2)) * 1.3);
-      look.y = Math.tanh(((target.y - m.y) / (height / 2)) * 1.1);
       lastMove = performance.now();
     };
 
@@ -440,7 +365,7 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
       canvas.style.opacity = "0";
     };
     canvas.addEventListener("webglcontextlost", lost);
-    window.addEventListener("pointermove", move);
+    box.addEventListener("pointermove", move);
     const offMotion = onMotionChange(() => {
       still = !readMotion();
       if (still) resize();
@@ -453,7 +378,7 @@ export default function FluidReveal({ children, className, portrait, helmet, mes
       sizes.disconnect();
       seen.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);
-      window.removeEventListener("pointermove", move);
+      box.removeEventListener("pointermove", move);
       offMotion();
     };
   }, [portrait, helmet, mesh, reverse]);
