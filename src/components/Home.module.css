@@ -42,6 +42,34 @@
   font-size: clamp(19px, 1.75vw, 32px);
   line-height: 1.12;
 }
+.motion {
+  position: absolute;
+  right: var(--pad);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.motion::after {
+  content: "";
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: radial-gradient(circle, #fff 8px, transparent 8.5px) -8px 0 / 40px 24px no-repeat #6b7285;
+  transition: background-position 0.25s, background-color 0.25s;
+}
+.motion[aria-checked="true"]::after { background-position: 8px 0; background-color: var(--red); }
+.motion:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .rows { position: absolute; left: 0; top: var(--face-y); transform: translateY(-50%); color: #fff; }
 .rows p {
   width: max-content;
@@ -155,7 +183,8 @@
 
 @media (max-width: 860px) {
   .page { --portrait: min(222vw, 150svh); --face-y: 40svh; font-size: 18px; }
-  .pitch { right: var(--pad); bottom: 32px; width: auto; max-width: 20ch; font-size: min(7.3vw, 46px); line-height: 1.02; color: #fff; }
+  .motion { right: auto; left: var(--pad); bottom: 14px; color: #fff; }
+  .pitch { right: var(--pad); bottom: 72px; width: auto; max-width: 20ch; font-size: min(7.3vw, 46px); line-height: 1.02; color: #fff; }
   .front { background: linear-gradient(transparent 58%, rgb(16 19 31 / 0.82) 84%); }
   .rows p { font-size: 24vw; }
   .statement { height: 180svh; }

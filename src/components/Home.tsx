@@ -6,6 +6,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FluidReveal from "@/components/FluidReveal";
+import { setMotion, useMotion } from "@/lib/motion";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import Toolkit from "@/components/Toolkit";
@@ -81,6 +82,7 @@ const more = [
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const motion = useMotion();
 
   const copyEmail = async () => {
     try {
@@ -199,6 +201,15 @@ export default function Home() {
               </FluidReveal>
               <div className={s.front}>
                 <h1 className={s.pitch}>Product Designer making complicated things feel simple.</h1>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={motion}
+                  className={s.motion}
+                  onClick={() => setMotion(!motion)}
+                >
+                  Motion
+                </button>
               </div>
             </div>
           </div>

@@ -59,5 +59,9 @@ shadows, except under the helmet.
   pointer.
 - `FluidReveal` draws it all. The hero opens with the helmet on and it runs off.
   The contact section does the reverse.
-- With reduced motion the helmet stays partly on and nothing moves. Without WebGL
+- The head and eyes turn to the pointer: the photo is laid over a simple head
+  shape, up to about 17° each way. The eyes lead, the shoulders stay still, and
+  the helmet and its mesh turn with the head. Left alone, it looks around slowly.
+- A Motion switch in the hero stops the hero and contact portraits. It starts
+  from the system setting. When off, the helmet stays partly on. Without WebGL
   the plain portrait shows.
