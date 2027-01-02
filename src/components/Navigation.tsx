@@ -90,7 +90,7 @@ export default function Navigation({ onDark = false }: { onDark?: boolean }) {
         {armed && (
           <div aria-hidden="true">
             <div {...picture("home", s.person)}>
-              <Image src={`${IMAGES}/concept/portrait-clean.webp`} alt="" width={3258} height={3720} sizes={HALF} loading="eager" />
+              <Image src={`${IMAGES}/concept/portrait-smile.webp`} alt="" width={3258} height={3720} sizes={HALF} loading="eager" />
               <Image src={`${IMAGES}/concept/helmet-fitted.webp`} alt="" width={1629} height={1860} sizes={HALF} loading="eager" />
             </div>
             <div {...picture("about", s.person)}>
