@@ -41,7 +41,7 @@ shadows, except under the helmet.
 - Roles: only the titles in `src/lib/profile.ts`, spelled that way.
 - Button: red, one per view, for contact only.
 - Links: underlined, 2px. Focus: 3px outline.
-- Navigation: the full name on one line, and a round button that opens three cards (Explore, Work, Connect). After the first screen only the button stays. Same on every page.
+- Navigation: the full name on one line, and a round button that opens a full-screen menu. Five large links, each with its own colour and picture: Home (paper, helmet on), About (light blue, suit), Skills (yellow, the seven roles), Projects (near-black, screens), Contact (red, the helmet in 3D, which follows the cursor and can be dragged). It opens on the link for what is on screen. After the first screen only the button stays. Same on every page.
 - Toolkit: three cards held like a hand. Hover or the button deals them out; on phones they stack.
 - Footer: the full name on one line across the page.
 - Projects page: big title, filter pills with counts, then a two-column grid. An odd count opens with a full-width project. Filtering glides cards to their new place. Apps show three phone screens, everything else shows one browser screen; nothing sits on top of the work.
