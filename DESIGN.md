@@ -64,3 +64,10 @@ shadows, except under the helmet.
 - A Motion switch in the hero stops the hero and contact portraits. It starts
   from the system setting. When off, the helmet stays partly on. Without WebGL
   the plain portrait shows.
+
+## Replacing images
+
+A tab opened before an update still asks for the old file. When an image is
+replaced under a new name, keep the old name in place with the new picture:
+`portrait-hd.webp` and `portrait-clean.webp` are copies of `portrait-smile.webp`
+for that reason.
