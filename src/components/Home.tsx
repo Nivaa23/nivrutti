@@ -16,7 +16,7 @@ import s from "./Home.module.css";
 const IMG = "/assets/images/concept";
 const WORK = "/assets/images/projects";
 const HEAD = {
-  portrait: `${IMG}/portrait-hd.webp`,
+  portrait: `${IMG}/portrait-clean.webp`,
   helmet: `${IMG}/helmet-fitted.webp`,
   mesh: `${IMG}/helmet-mesh.webp`,
 };
